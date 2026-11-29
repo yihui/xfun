@@ -105,7 +105,7 @@ tojson = function(x, dict = getOption('xfun.tojson.dict', 0),
                   pack = getOption('xfun.tojson.pack', Inf),
                   mode = getOption('xfun.tojson.mode', 'js')) {
   if (inherits(x, 'json')) return(x)
-  res = .tojson(x, dict = dict, pretty = pretty, pack = pack, mode = mode)
+  res = decimal_dot(.tojson(x, dict = dict, pretty = pretty, pack = pack, mode = mode))
   # in 'js' mode, wrap in an IIFE defining unpack() once -- but only if a value
   # was packed (an `unpack(` call is in the output)
   if (mode == 'js' && grepl('unpack(', res, fixed = TRUE))

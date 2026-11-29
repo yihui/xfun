@@ -8,6 +8,9 @@ assert("tojson() works", {
   (.tojson(1:10) %==% "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]")
   (.tojson(TRUE) %==% "true")
   (.tojson(FALSE) %==% "false")
+  old = options(OutDec = ',')
+  (as.character(tojson(c(1.25, 2.5))) %==% "[1.25, 2.5]")
+  options(old)
 
   x = list(a = 1, b = list(c = 1:3, d = "abc"))
   out = '{\n  "a": 1,\n  "b": {\n    "c": [1, 2, 3],\n    "d": "abc"\n  }\n}'

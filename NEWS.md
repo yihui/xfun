@@ -2,6 +2,8 @@
 
 - `tojson()` now serializes date-times (`POSIXct`/`POSIXlt`) as ISO 8601 instants in UTC with a trailing `Z` (e.g., `new Date("2024-01-15T09:30:00Z")`), instead of `YYYY-MM-DD HH:MM:SS` in UTC without a timezone, which JavaScript reads as local time and so shifts the moment. Dates (`Date`) are now plain strings (e.g., `"2024-01-15"`) instead of `new Date("2024-01-15")`, because a calendar day has no timezone but a JavaScript `Date` is an instant that browsers show as the previous day in timezones west of UTC. Missing dates and date-times become `null` instead of `new Date("NA")`.
 
+- `tojson()` is now immune to `options(OutDec)` when serializing numbers.
+
 - The proxy behind `new_app('')` is much faster: it no longer sleeps between reads (which added ~100 ms to every request and capped throughput at ~1 MB/s), relays the response as it arrives, and no longer stalls all requests while a client has connected but sent nothing (e.g., a browser's speculative connection).
 
 - `record()` gained an argument `src` to keep source references that point to a source file (e.g., an R Markdown document) for the code being evaluated, so that tracebacks of errors can be linked to lines in the file.
