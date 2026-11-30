@@ -4,9 +4,6 @@ book:
 
 output:
   html:
-    options:
-      toc:
-        depth: 3
     meta:
       css: ["@book-litedown", "@key-buttons", "@callout"]
       js: ["@chapter-toc", "@external-link", "@right-quote", "@key-buttons", "@callout"]
