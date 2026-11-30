@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.26">
+<meta name="generator" content="litedown 1.0.27">
 <title>Return the (possible) root directory of a project</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/default.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/article.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/copy-button.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/heading-anchor.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/pages.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/site.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/prism-xcode.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/prism-xcode.min.css">
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.62.23</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.62.24</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
@@ -38,6 +38,7 @@
 <li><a href="#sec:details">Details</a></li>
 <li><a href="#sec:value">Value</a></li>
 <li><a href="#sec:note">Note</a></li>
+<li><a href="#sec:examples">Examples</a></li>
 </ul>
 </nav>
 <h2 id="sec:description" class="unnumbered">Description</h2>
@@ -67,11 +68,11 @@ that it will match anything.</p>
 <h2 id="sec:details" class="unnumbered">Details</h2>
 <p>The search for the root directory is performed by a series of tests,
 currently including looking for a &lsquo;<span class="file">DESCRIPTION</span>&rsquo; file that contains
-<code>Package: *</code> (which usually indicates an R package), and a
-&lsquo;<span class="file">*.Rproj</span>&rsquo; file that contains <code>Version: *</code> (which usually indicates
-an RStudio project). If files with the expected patterns are not found in the
-initial directory, the search will be performed recursively in upper-level
-directories.
+<code>Package: *</code> (which usually indicates an R package), a &lsquo;<span class="file">*.Rproj</span>&rsquo; file
+that contains <code>Version: *</code> (which usually indicates an RStudio project), or
+a &lsquo;<span class="file">.git</span>&rsquo; directory (which indicates a Git repository). If files with
+the expected patterns are not found in the initial directory, the search
+will be performed recursively in upper-level directories.
 </p>
 <h2 id="sec:value" class="unnumbered">Value</h2>
 <p>Path to the root directory if found, otherwise <code>NULL</code>.
@@ -85,7 +86,19 @@ If you are sure that you are working on the types of projects mentioned in
 the &lsquo;Details&rsquo; section, this function may be helpful to you,
 otherwise please consider using <span class="pkg">rprojroot</span> instead.
 </p>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/css/manual.min.css">
+<h2 id="sec:examples" class="unnumbered">Examples</h2>
+<pre><code class="language-r">xfun::proj_root()
+</code></pre>
+<pre><code>#&gt; [1] &quot;/Users/runner/work/xfun/xfun&quot;
+</code></pre>
+<pre><code class="language-r">xfun::root_rules
+</code></pre>
+<pre><code>#&gt;      file            pattern     
+#&gt; [1,] &quot;^DESCRIPTION$&quot; &quot;^Package: &quot;
+#&gt; [2,] &quot;.+[.]Rproj$&quot;   &quot;^Version: &quot;
+#&gt; [3,] &quot;^\\.git$&quot;      &quot;&quot;          
+</code></pre>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/manual.min.css">
 
 </article>
 </main>
@@ -94,15 +107,15 @@ otherwise please consider using <span class="pkg">rprojroot</span> instead.
 </section>
 <footer><div class="flex-col">
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.26</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.27</p>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/sidenotes.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/toc-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/copy-button.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/heading-anchor.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/pages.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/nav-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/prism-lite.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.10/js/link-functions.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/link-functions.min.js" defer></script>
 </body>
 </html>
