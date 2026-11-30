@@ -2351,7 +2351,7 @@ Running under: macOS Tahoe 26.7.2
 Locale: en_US.UTF-8 / en_US.UTF-8 / en_US.UTF-8 / C / en_US.UTF-8 / en_US.UTF-8
 
 Package version:
-  litedown_1.0.27 xfun_0.62.24   
+  litedown_1.0.27 xfun_0.63.1    
 </code></pre>
 <h3 id="sec:do-once"><span class="section-number">10.2.3</span> Do something only once</h3>
 <p>A deprecation message that prints on every call is annoying. <code>do_once()</code> runs
@@ -2485,7 +2485,7 @@ tries <code>port</code> (default 4321) first, then random ports between 3000 and
 </code></pre>
 <pre><code class="language-r">random_port(8000, exclude = 8000)  # skip a port you know is taken
 </code></pre>
-<pre><code>#&gt; [1] 4167
+<pre><code>#&gt; [1] 3808
 </code></pre>
 <p>With <code>error = FALSE</code>, it returns <code>NULL</code> rather than an error when nothing is
 free.</p>
@@ -2496,7 +2496,7 @@ Both work on Windows and Unix:</p>
 <pre><code class="language-r">pid = bg_process(&quot;sleep&quot;, &quot;60&quot;)
 pid
 </code></pre>
-<pre><code>#&gt; [1] &quot;15698&quot;
+<pre><code>#&gt; [1] &quot;6534&quot;
 </code></pre>
 <pre><code class="language-r">proc_kill(pid)  # 0 means the kill succeeded
 </code></pre>
@@ -2557,6 +2557,9 @@ f  # &quot;logo.png&quot;, the path of the downloaded file
 
 download_file('https://yihui.org/images/logo.png', tempfile(fileext = '.png'))
 </code></pre>
+<p>The reason to try several methods is that the default method may fail in some
+environments, as reported in <a href="https://stat.ethz.ch/pipermail/r-devel/2016-June/072852.html">this R-devel mailing list
+thread</a>.</p>
 <p>It returns the output path. Extra arguments go to <code>download.file()</code>. The
 <code>timeout</code> option is raised to an hour for the call if you left it at the default
 60 seconds, so big files are fine.</p>
@@ -2871,14 +2874,14 @@ installed. <code>base_pkgs()</code> returns the names of the base packages:</p>
 <h3 id="sec:pkg-bib"><span class="section-number">16.1.4</span> Write a bibliography for your packages</h3>
 <p>Citing the packages you used in a report should not mean typing BibTeX by hand.
 <code>pkg_bib()</code> turns <code>citation()</code> output into entries keyed <code>R-&lt;package&gt;</code>:</p>
-<pre><code class="language-r">suppressWarnings(pkg_bib(&quot;xfun&quot;, width = 60))
+<pre><code class="language-r">pkg_bib(&quot;xfun&quot;, width = 60)
 </code></pre>
 <pre><code>#&gt; @Manual{R-xfun,
 #&gt;   title = {xfun: Supporting Functions for Packages
 #&gt;     Maintained by Yihui Xie},
 #&gt;   author = {Yihui Xie},
 #&gt;   year = {2026},
-#&gt;   note = {R package version 0.62.24},
+#&gt;   note = {R package version 0.63.1},
 #&gt;   url = {https://github.com/yihui/xfun},
 #&gt; }
 #&gt; 
@@ -2886,6 +2889,14 @@ installed. <code>base_pkgs()</code> returns the names of the base packages:</p>
 <p>Write to a file with <code>file = &quot;packages.bib&quot;</code>, change the key prefix with
 <code>prefix</code>, or stamp the entries with a retrieval date via <code>date = &quot;today&quot;</code>. With
 no <code>x</code>, it covers all attached packages.</p>
+<p>Some CRAN packages do not have standard BibTeX entries, a problem once reported
+by <a href="https://stat.ethz.ch/pipermail/r-devel/2010-November/058977.html">Michael Friendly on R-devel</a>.
+There is no easy solution other than contacting package authors, but <code>tweak</code>
+handles known cases with non-standard entries. It does not hide or modify the
+original citation information; it only works around the loose requirements for
+the <code>DESCRIPTION</code> file. Package authors should consider using the <code>Authors@R</code>
+field, as described in <em>Writing R Extensions</em>, to make their packages easier to
+cite.</p>
 <h2 id="sec:grp-pkg-load"><span class="section-number">16.2</span> Load and attach packages</h2>
 <p>Vectorized loading, with optional installation.</p>
 <h3 id="sec:pkg-attach"><span class="section-number">16.2.1</span> Attach several packages at once</h3>

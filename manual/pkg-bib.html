@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.62.24</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.1</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
@@ -37,7 +37,6 @@
 <li><a href="#sec:arguments">Arguments</a></li>
 <li><a href="#sec:details">Details</a></li>
 <li><a href="#sec:value">Value</a></li>
-<li><a href="#sec:note">Note</a></li>
 <li><a href="#sec:author-s">Author(s)</a></li>
 <li><a href="#sec:examples">Examples</a></li>
 </ul>
@@ -125,21 +124,6 @@ from CRAN or some other repositories, the version number identifies it, and
 <p>A list containing the citations. Citations are also written to the
 <code>file</code> as a side effect.
 </p>
-<h2 id="sec:note" class="unnumbered">Note</h2>
-<p>Some packages on CRAN do not have standard bib entries, which was once
-reported by Michael Friendly at
-<a href="https://stat.ethz.ch/pipermail/r-devel/2010-November/058977.html">https://stat.ethz.ch/pipermail/r-devel/2010-November/058977.html</a>. I
-find this a pain, and there are no easy solutions except contacting package
-authors to modify their DESCRIPTION files. The argument <code>tweak</code> has
-provided hacks to deal with known packages with non-standard bib entries;
-<code>tweak = TRUE</code> is by no means intended to hide or modify the original
-citation information. It is just due to the loose requirements on package
-authors for the DESCRIPTION file. On one hand, I apologize if it really
-mangles the information about certain packages; on the other, I strongly
-recommend package authors to consider the <code>Authors@R</code> field (see the
-manual <em>Writing R Extensions</em>) to make it easier for other people to cite R
-packages.
-</p>
 <h2 id="sec:author-s" class="unnumbered">Author(s)</h2>
 <p>Yihui Xie and Michael Friendly
 </p>
@@ -168,7 +152,7 @@ packages.
 #&gt;   title = {xfun: Supporting Functions for Packages Maintained by Yihui Xie},
 #&gt;   author = {Yihui Xie},
 #&gt;   year = {2026},
-#&gt;   note = {R package version 0.62.24},
+#&gt;   note = {R package version 0.63.1},
 #&gt;   url = {https://github.com/yihui/xfun},
 #&gt; }
 #&gt; 
@@ -201,7 +185,7 @@ packages.
 #&gt;   title = {xfun: Supporting Functions for Packages Maintained by Yihui Xie},
 #&gt;   author = {Yihui Xie},
 #&gt;   year = {2026},
-#&gt;   note = {R package version 0.62.24 (retrieved 2026-11-30)},
+#&gt;   note = {R package version 0.63.1 (retrieved 2026-11-30)},
 #&gt;   url = {https://github.com/yihui/xfun},
 #&gt; }
 </code></pre>
