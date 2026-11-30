@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.1</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.2</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
@@ -61,17 +61,16 @@ formed by concatenating wrapped strings by <code>\n</code>.
 x = rep(paste(x, collapse = &quot;&quot;), 2)
 strwrap(x, width = 30)
 </code></pre>
-<pre><code>#&gt;  [1] &quot;rd g k lbn g j r qagn ux kx j&quot; &quot;ab w xf gijtq ik w omu&quot;       
-#&gt;  [3] &quot;pqsuinqbl e nry juqr be&quot;       &quot;ygpffsxj gt lxzp y i ga t bq&quot; 
-#&gt;  [5] &quot;p hsfghl a x m wy wyhsb fd i&quot;  &quot;b g d yx e dw z&quot;              
-#&gt;  [7] &quot;rd g k lbn g j r qagn ux kx j&quot; &quot;ab w xf gijtq ik w omu&quot;       
-#&gt;  [9] &quot;pqsuinqbl e nry juqr be&quot;       &quot;ygpffsxj gt lxzp y i ga t bq&quot; 
-#&gt; [11] &quot;p hsfghl a x m wy wyhsb fd i&quot;  &quot;b g d yx e dw z&quot;              
+<pre><code>#&gt;  [1] &quot;oxi nnn w f w ztb m nh x m r&quot;  &quot;klj xoy g y h b i e kd dmou o&quot;
+#&gt;  [3] &quot;d vwehm xr erw ih ig v bh fm&quot;  &quot;mo oga u yy rp b jdwjr r ksw&quot; 
+#&gt;  [5] &quot;fc gm w sz duxrl ug o yi jnf&quot;  &quot;oxi nnn w f w ztb m nh x m r&quot; 
+#&gt;  [7] &quot;klj xoy g y h b i e kd dmou o&quot; &quot;d vwehm xr erw ih ig v bh fm&quot; 
+#&gt;  [9] &quot;mo oga u yy rp b jdwjr r ksw&quot;  &quot;fc gm w sz duxrl ug o yi jnf&quot; 
 </code></pre>
 <pre><code class="language-r">xfun::str_wrap(x, width = 30)  # same length as x
 </code></pre>
-<pre><code>#&gt; [1] &quot;rd g k lbn g j r qagn ux kx j\nab w xf gijtq ik w omu\npqsuinqbl e nry juqr be\nygpffsxj gt lxzp y i ga t bq\np hsfghl a x m wy wyhsb fd i\nb g d yx e dw z&quot;
-#&gt; [2] &quot;rd g k lbn g j r qagn ux kx j\nab w xf gijtq ik w omu\npqsuinqbl e nry juqr be\nygpffsxj gt lxzp y i ga t bq\np hsfghl a x m wy wyhsb fd i\nb g d yx e dw z&quot;
+<pre><code>#&gt; [1] &quot;oxi nnn w f w ztb m nh x m r\nklj xoy g y h b i e kd dmou o\nd vwehm xr erw ih ig v bh fm\nmo oga u yy rp b jdwjr r ksw\nfc gm w sz duxrl ug o yi jnf&quot;
+#&gt; [2] &quot;oxi nnn w f w ztb m nh x m r\nklj xoy g y h b i e kd dmou o\nd vwehm xr erw ih ig v bh fm\nmo oga u yy rp b jdwjr r ksw\nfc gm w sz duxrl ug o yi jnf&quot;
 </code></pre>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/manual.min.css">
 
