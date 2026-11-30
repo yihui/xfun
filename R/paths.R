@@ -137,11 +137,11 @@ existing_files = function(x, first = FALSE, error = TRUE) {
 #'
 #' The search for the root directory is performed by a series of tests,
 #' currently including looking for a \file{DESCRIPTION} file that contains
-#' `Package: *` (which usually indicates an R package), and a
-#' \file{*.Rproj} file that contains `Version: *` (which usually indicates
-#' an RStudio project). If files with the expected patterns are not found in the
-#' initial directory, the search will be performed recursively in upper-level
-#' directories.
+#' `Package: *` (which usually indicates an R package), a \file{*.Rproj} file
+#' that contains `Version: *` (which usually indicates an RStudio project), or
+#' a \file{.git} directory (which indicates a Git repository). If files with
+#' the expected patterns are not found in the initial directory, the search
+#' will be performed recursively in upper-level directories.
 #' @param path The initial path to start the search. If it is a file path, its
 #'   parent directory will be used.
 #' @param rules A matrix of character strings of two columns: the first column
@@ -158,6 +158,9 @@ existing_files = function(x, first = FALSE, error = TRUE) {
 #'   If you are sure that you are working on the types of projects mentioned in
 #'   the \sQuote{Details} section, this function may be helpful to you,
 #'   otherwise please consider using \pkg{rprojroot} instead.
+#' @examples
+#' xfun::proj_root()
+#' xfun::root_rules
 proj_root = function(path = './', rules = root_rules) {
   path = normalize_path(path)
   dir = if (dir_exists(path)) path else dirname(path)
@@ -167,7 +170,7 @@ proj_root = function(path = './', rules = root_rules) {
   if (is.null(dim(rules))) dim(rules) = c(1, length(rules))
   for (i in seq_len(nrow(rules))) {
     file = rules[i, 1]; pattern = rules[i, 2]
-    for (f in list.files(dir, file, full.names = TRUE)) {
+    for (f in list.files(dir, file, full.names = TRUE, all.files = TRUE)) {
       if (pattern == '' || length(grep(pattern, read_utf8(f)))) return(dir)
     }
   }
@@ -178,7 +181,8 @@ proj_root = function(path = './', rules = root_rules) {
 #' @export
 root_rules = matrix(c(
   '^DESCRIPTION$', '^Package: ',
-  '.+[.]Rproj$',   '^Version: '
+  '.+[.]Rproj$',   '^Version: ',
+  '^\\.git$',      ''
 ), ncol = 2, byrow = TRUE, dimnames = list(NULL, c('file', 'pattern')))
 
 #' Get the relative path of a path relative to a directory

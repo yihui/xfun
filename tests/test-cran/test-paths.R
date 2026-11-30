@@ -113,6 +113,18 @@ assert('proj_root() works', {
   unlink(tmp_dir, recursive = TRUE)
 })
 
+assert('proj_root() detects Git repository roots', {
+  dir.create(tmp_dir <- tempfile())
+  dir.create(file.path(tmp_dir, '.git'))
+  dir.create(child <- file.path(tmp_dir, 'a', 'b'), recursive = TRUE)
+  on.exit(unlink(tmp_dir, recursive = TRUE), add = TRUE)
+
+  (same_path(proj_root(child), tmp_dir) %==% TRUE)
+  unlink(file.path(tmp_dir, '.git'), recursive = TRUE)
+  writeLines('gitdir: ../.git/worktrees/example', file.path(tmp_dir, '.git'))
+  (same_path(proj_root(child), tmp_dir) %==% TRUE)
+})
+
 assert('proj_root() handles files, missing paths, relative paths, and roots', {
   dir.create(tmp_dir <- tempfile())
   dir.create(child <- file.path(tmp_dir, 'a', 'b'), recursive = TRUE)

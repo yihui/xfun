@@ -20,6 +20,8 @@
 
 - `proj_root()` no longer fails with "node stack overflow" when it finds no project root on systems such as Alpine Linux, where `normalizePath('//..')` is `'//'` instead of `'/'` (thanks, @bastistician, yihui/litedown#196).
 
+- `proj_root()` now recognizes Git repositories and uses the directory containing `.git` as the project root.
+
 - `relative_path()` now resolves symlinks, `..`, and short (8.3) names in the existing parent of a nonexistent path, so that the path and `dir` are normalized consistently (e.g., on macOS, where the temp dir `/var/...` is a symlink to `/private/var/...`).
 
 - `file_rename()` no longer copies the parent directory when it falls back to copying a directory, which nested the project folder into itself and could reverse recent edits in bookdown (thanks, @mitussis, #146).
