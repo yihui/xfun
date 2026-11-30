@@ -130,13 +130,13 @@ xfun::rest_api(&quot;https://mockhttp.org&quot;, &quot;/get&quot;)
 #&gt; [1] &quot;gzip, br&quot;
 #&gt; 
 #&gt; $headers$`cf-connecting-ip`
-#&gt; [1] &quot;13.105.117.132&quot;
+#&gt; [1] &quot;13.105.220.139&quot;
 #&gt; 
 #&gt; $headers$`cf-ipcountry`
 #&gt; [1] &quot;US&quot;
 #&gt; 
 #&gt; $headers$`cf-ray`
-#&gt; [1] &quot;a6265c8a5b1bcf1f&quot;
+#&gt; [1] &quot;a626b7318ec3e892&quot;
 #&gt; 
 #&gt; $headers$`cf-visitor`
 #&gt; [1] &quot;{\&quot;scheme\&quot;:\&quot;https\&quot;}&quot;
@@ -157,7 +157,7 @@ xfun::rest_api(&quot;https://mockhttp.org&quot;, &quot;/get&quot;)
 #&gt; [1] &quot;https&quot;
 #&gt; 
 #&gt; $headers$`x-real-ip`
-#&gt; [1] &quot;13.105.117.132&quot;
+#&gt; [1] &quot;13.105.220.139&quot;
 #&gt; 
 #&gt; 
 #&gt; $queryParams
@@ -165,7 +165,7 @@ xfun::rest_api(&quot;https://mockhttp.org&quot;, &quot;/get&quot;)
 </code></pre>
 <pre><code class="language-r">xfun::rest_api_raw(&quot;https://mockhttp.org&quot;, &quot;/get&quot;)
 </code></pre>
-<pre><code>{&quot;method&quot;:&quot;GET&quot;,&quot;headers&quot;:{&quot;accept&quot;:&quot;*/*&quot;,&quot;accept-encoding&quot;:&quot;gzip, br&quot;,&quot;cf-connecting-ip&quot;:&quot;13.105.117.132&quot;,&quot;cf-ipcountry&quot;:&quot;US&quot;,&quot;cf-ray&quot;:&quot;a6265c8f086fa249&quot;,&quot;cf-visitor&quot;:&quot;{\&quot;scheme\&quot;:\&quot;https\&quot;}&quot;,&quot;connection&quot;:&quot;Keep-Alive&quot;,&quot;host&quot;:&quot;mockhttp.org&quot;,&quot;user-agent&quot;:&quot;R/4.6.2 R (4.6.2 aarch64-apple-darwin23 aarch64 darwin23) on GitHub Actions&quot;,&quot;x-forwarded-proto&quot;:&quot;https&quot;,&quot;x-mockhttp-forwarded-proto&quot;:&quot;https&quot;,&quot;x-real-ip&quot;:&quot;13.105.117.132&quot;},&quot;queryParams&quot;:{}}
+<pre><code>{&quot;method&quot;:&quot;GET&quot;,&quot;headers&quot;:{&quot;accept&quot;:&quot;*/*&quot;,&quot;accept-encoding&quot;:&quot;gzip, br&quot;,&quot;cf-connecting-ip&quot;:&quot;13.105.220.139&quot;,&quot;cf-ipcountry&quot;:&quot;US&quot;,&quot;cf-ray&quot;:&quot;a626b736eecb2c5f&quot;,&quot;cf-visitor&quot;:&quot;{\&quot;scheme\&quot;:\&quot;https\&quot;}&quot;,&quot;connection&quot;:&quot;Keep-Alive&quot;,&quot;host&quot;:&quot;mockhttp.org&quot;,&quot;user-agent&quot;:&quot;R/4.6.2 R (4.6.2 aarch64-apple-darwin23 aarch64 darwin23) on GitHub Actions&quot;,&quot;x-forwarded-proto&quot;:&quot;https&quot;,&quot;x-mockhttp-forwarded-proto&quot;:&quot;https&quot;,&quot;x-real-ip&quot;:&quot;13.105.220.139&quot;},&quot;queryParams&quot;:{}}
 </code></pre>
 <pre><code class="language-r"># send the request with an auth header
 xfun::rest_api(&quot;https://mockhttp.org&quot;, &quot;/headers&quot;, &quot;OPEN SESAME!&quot;)
@@ -181,13 +181,13 @@ xfun::rest_api(&quot;https://mockhttp.org&quot;, &quot;/headers&quot;, &quot;OPE
 #&gt; [1] &quot;Basic OPEN SESAME!&quot;
 #&gt; 
 #&gt; $headers$`cf-connecting-ip`
-#&gt; [1] &quot;13.105.117.132&quot;
+#&gt; [1] &quot;13.105.220.139&quot;
 #&gt; 
 #&gt; $headers$`cf-ipcountry`
 #&gt; [1] &quot;US&quot;
 #&gt; 
 #&gt; $headers$`cf-ray`
-#&gt; [1] &quot;a6265c941f2215fb&quot;
+#&gt; [1] &quot;a626b7383b7bd133&quot;
 #&gt; 
 #&gt; $headers$`cf-visitor`
 #&gt; [1] &quot;{\&quot;scheme\&quot;:\&quot;https\&quot;}&quot;
@@ -208,7 +208,7 @@ xfun::rest_api(&quot;https://mockhttp.org&quot;, &quot;/headers&quot;, &quot;OPE
 #&gt; [1] &quot;https&quot;
 #&gt; 
 #&gt; $headers$`x-real-ip`
-#&gt; [1] &quot;13.105.117.132&quot;
+#&gt; [1] &quot;13.105.220.139&quot;
 </code></pre>
 <pre><code class="language-r"># with query parameters
 xfun::rest_api(
@@ -234,7 +234,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 4998
 #&gt; 
 #&gt; $resources$core$reset
-#&gt; [1] 1796008684
+#&gt; [1] 1796012408
 #&gt; 
 #&gt; 
 #&gt; $resources$search
@@ -248,7 +248,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 30
 #&gt; 
 #&gt; $resources$search$reset
-#&gt; [1] 1796005170
+#&gt; [1] 1796008880
 #&gt; 
 #&gt; 
 #&gt; $resources$graphql
@@ -262,7 +262,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 5000
 #&gt; 
 #&gt; $resources$graphql$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$integration_manifest
@@ -276,7 +276,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 5000
 #&gt; 
 #&gt; $resources$integration_manifest$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$source_import
@@ -290,7 +290,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 100
 #&gt; 
 #&gt; $resources$source_import$reset
-#&gt; [1] 1796005170
+#&gt; [1] 1796008880
 #&gt; 
 #&gt; 
 #&gt; $resources$code_scanning_autofix
@@ -304,7 +304,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 10
 #&gt; 
 #&gt; $resources$code_scanning_autofix$reset
-#&gt; [1] 1796005170
+#&gt; [1] 1796008880
 #&gt; 
 #&gt; 
 #&gt; $resources$actions_runner_registration
@@ -318,7 +318,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 10000
 #&gt; 
 #&gt; $resources$actions_runner_registration$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$scim
@@ -332,7 +332,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 15000
 #&gt; 
 #&gt; $resources$scim$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$dependency_snapshots
@@ -346,7 +346,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 100
 #&gt; 
 #&gt; $resources$dependency_snapshots$reset
-#&gt; [1] 1796005170
+#&gt; [1] 1796008880
 #&gt; 
 #&gt; 
 #&gt; $resources$dependency_sbom
@@ -360,7 +360,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 100
 #&gt; 
 #&gt; $resources$dependency_sbom$reset
-#&gt; [1] 1796005170
+#&gt; [1] 1796008880
 #&gt; 
 #&gt; 
 #&gt; $resources$audit_log
@@ -374,7 +374,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 1750
 #&gt; 
 #&gt; $resources$audit_log$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$audit_log_streaming
@@ -388,7 +388,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 15
 #&gt; 
 #&gt; $resources$audit_log_streaming$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$code_search
@@ -402,7 +402,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 10
 #&gt; 
 #&gt; $resources$code_search$reset
-#&gt; [1] 1796005170
+#&gt; [1] 1796008880
 #&gt; 
 #&gt; 
 #&gt; $resources$copilot_usage_records
@@ -416,7 +416,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 1750
 #&gt; 
 #&gt; $resources$copilot_usage_records$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; $resources$enterprise_token_inventory
@@ -430,7 +430,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 1750
 #&gt; 
 #&gt; $resources$enterprise_token_inventory$reset
-#&gt; [1] 1796008710
+#&gt; [1] 1796012420
 #&gt; 
 #&gt; 
 #&gt; 
@@ -445,7 +445,7 @@ xfun::github_api(&quot;/rate_limit&quot;)
 #&gt; [1] 4998
 #&gt; 
 #&gt; $rate$reset
-#&gt; [1] 1796008684
+#&gt; [1] 1796012408
 </code></pre>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/manual.min.css">
 
