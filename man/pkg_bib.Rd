@@ -69,21 +69,6 @@ from CRAN or some other repositories, the version number identifies it, and
 \code{packageURL = FALSE} will use the repository URL (as used by
 \code{\link[utils:citation]{utils::citation()}}).
 }
-\note{
-Some packages on CRAN do not have standard bib entries, which was once
-reported by Michael Friendly at
-\url{https://stat.ethz.ch/pipermail/r-devel/2010-November/058977.html}. I
-find this a pain, and there are no easy solutions except contacting package
-authors to modify their DESCRIPTION files. The argument \code{tweak} has
-provided hacks to deal with known packages with non-standard bib entries;
-\code{tweak = TRUE} is by no means intended to hide or modify the original
-citation information. It is just due to the loose requirements on package
-authors for the DESCRIPTION file. On one hand, I apologize if it really
-mangles the information about certain packages; on the other, I strongly
-recommend package authors to consider the \code{Authors@R} field (see the
-manual \emph{Writing R Extensions}) to make it easier for other people to cite R
-packages.
-}
 \examples{
 pkg_bib(c("base", "MASS", "xfun"))
 pkg_bib("cluster", prefix = "R-pkg-")  # a different prefix

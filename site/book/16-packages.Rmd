@@ -45,13 +45,22 @@ setdiff(c("stats", "xfun"), base_pkgs())  # keep only the non-base ones
 Citing the packages you used in a report should not mean typing BibTeX by hand.
 `pkg_bib()` turns `citation()` output into entries keyed `R-<package>`:
 
-```{r}
-suppressWarnings(pkg_bib("xfun", width = 60))
+```{r, warning = FALSE}
+pkg_bib("xfun", width = 60)
 ```
 
 Write to a file with `file = "packages.bib"`, change the key prefix with
 `prefix`, or stamp the entries with a retrieval date via `date = "today"`. With
 no `x`, it covers all attached packages.
+
+Some CRAN packages do not have standard BibTeX entries, a problem once reported
+by [Michael Friendly on R-devel](https://stat.ethz.ch/pipermail/r-devel/2010-November/058977.html).
+There is no easy solution other than contacting package authors, but `tweak`
+handles known cases with non-standard entries. It does not hide or modify the
+original citation information; it only works around the loose requirements for
+the `DESCRIPTION` file. Package authors should consider using the `Authors@R`
+field, as described in *Writing R Extensions*, to make their packages easier to
+cite.
 
 ## Load and attach packages {#sec:grp-pkg-load}
 

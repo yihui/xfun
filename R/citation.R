@@ -40,19 +40,6 @@
 #'   a date directly, e.g., `date = '2025-04-01'.`
 #' @return A list containing the citations. Citations are also written to the
 #'   `file` as a side effect.
-#' @note Some packages on CRAN do not have standard bib entries, which was once
-#'   reported by Michael Friendly at
-#'   \url{https://stat.ethz.ch/pipermail/r-devel/2010-November/058977.html}. I
-#'   find this a pain, and there are no easy solutions except contacting package
-#'   authors to modify their DESCRIPTION files. The argument `tweak` has
-#'   provided hacks to deal with known packages with non-standard bib entries;
-#'   `tweak = TRUE` is by no means intended to hide or modify the original
-#'   citation information. It is just due to the loose requirements on package
-#'   authors for the DESCRIPTION file. On one hand, I apologize if it really
-#'   mangles the information about certain packages; on the other, I strongly
-#'   recommend package authors to consider the `Authors@@R` field (see the
-#'   manual _Writing R Extensions_) to make it easier for other people to cite R
-#'   packages.
 #' @export
 #' @author Yihui Xie and Michael Friendly
 #' @examples

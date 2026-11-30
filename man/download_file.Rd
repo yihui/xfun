@@ -28,9 +28,7 @@ of the download methods worked.
 }
 \description{
 Try all possible methods in \code{\link[=download.file]{download.file()}} (e.g., \code{libcurl}, \code{curl},
-\code{wget}, and \code{wininet}) and see if any method can succeed. The reason to
-enumerate all methods is that sometimes the default method does not work,
-e.g., \url{https://stat.ethz.ch/pipermail/r-devel/2016-June/072852.html}.
+\code{wget}, and \code{wininet}) and see if any method can succeed.
 }
 \note{
 To allow downloading large files, the \code{timeout} option in \code{\link[=options]{options()}}

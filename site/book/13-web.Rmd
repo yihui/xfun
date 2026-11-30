@@ -65,6 +65,10 @@ f  # "logo.png", the path of the downloaded file
 download_file('https://yihui.org/images/logo.png', tempfile(fileext = '.png'))
 ```
 
+The reason to try several methods is that the default method may fail in some
+environments, as reported in [this R-devel mailing list
+thread](https://stat.ethz.ch/pipermail/r-devel/2016-June/072852.html).
+
 It returns the output path. Extra arguments go to `download.file()`. The
 `timeout` option is raised to an hour for the call if you left it at the default
 60 seconds, so big files are fine.

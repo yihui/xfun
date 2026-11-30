@@ -270,9 +270,7 @@ grep_sub = function(pattern, replacement, x, ...) {
 #' Try various methods to download a file
 #'
 #' Try all possible methods in [download.file()] (e.g., `libcurl`, `curl`,
-#' `wget`, and `wininet`) and see if any method can succeed. The reason to
-#' enumerate all methods is that sometimes the default method does not work,
-#' e.g., <https://stat.ethz.ch/pipermail/r-devel/2016-June/072852.html>.
+#' `wget`, and `wininet`) and see if any method can succeed.
 #' @param url The URL of the file.
 #' @param output Path to the output file. By default, it is determined by
 #'   [url_filename()].
