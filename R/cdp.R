@@ -36,7 +36,7 @@ ws_recv = function(con) {
     h = as.integer(read_exact(con, 2))
     op = bitwAnd(h[1], 15); n = bitwAnd(h[2], 127)
     if (n == 126) n = sum(as.integer(read_exact(con, 2)) * 256^(1:0))
-    if (n == 127) n = sum(as.integer(read_exact(con, 8)) * 256^(7:0))
+    else if (n == 127) n = sum(as.integer(read_exact(con, 8)) * 256^(7:0))
     p = read_exact(con, n)  # frames from the server are not masked
     if (op == 8) stop2('The connection to the browser was closed.')
     if (op > 1) next  # ignore ping/pong

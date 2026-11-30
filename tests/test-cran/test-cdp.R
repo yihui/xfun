@@ -51,6 +51,9 @@ assert('ws_recv() reads single and fragmented messages', {
   # 16-bit length
   s = strrep('x', 1000)
   (recv(c(as.raw(c(129, 126, 3, 232)), msg(s))) %==% s)
+  # a 16-bit length whose value is also the 64-bit marker
+  s = strrep('y', 127)
+  (recv(c(as.raw(c(129, 126, 0, 127)), msg(s))) %==% s)
   # the connection is closed by the server
   (has_error(recv(as.raw(c(136, 0)))))
 })

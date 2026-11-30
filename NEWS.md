@@ -1,5 +1,6 @@
 # CHANGES IN xfun VERSION 0.64
 
+- Fixed the WebSocket frame parser used by `browser_session()` and the Chrome DevTools Protocol to handle a 16-bit payload length of exactly 127.
 
 # CHANGES IN xfun VERSION 0.63
 
