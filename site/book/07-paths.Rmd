@@ -229,17 +229,18 @@ magic_path("survey.csv")
 `proj_root()` walks up from a path until a rule matches. `root_rules` is the
 default rule matrix: column one is a regex for file names, column two a regex
 for the file content (empty matches anything). By default it recognizes R
-packages (`DESCRIPTION` with `Package:`) and RStudio projects (`.Rproj`). Add a
-row to support another marker, here a `project.toml` file:
+packages (`DESCRIPTION` with `Package:`), RStudio projects (`.Rproj`), and Git 
+projects (`.git`):
 
-```r
+```{r}
 root_rules
-#>      file            pattern
-#> [1,] "^DESCRIPTION$" "^Package: "
-#> [2,] ".+[.]Rproj$"   "^Version: "
+```
 
+Add a row to support another marker, e.g., a `project.toml` file:
+
+```{r}
 rules = rbind(root_rules, c('^project[.]toml$', ''))
-proj_root('~/work/myproj/src/deep', rules)  # ~/work/myproj
+proj_root('~/work/myproj/src/deep', rules)
 ```
 
 `proj_root()` returns `NULL` if no ancestor matches. Note the file regex is
