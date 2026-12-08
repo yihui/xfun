@@ -1,6 +1,8 @@
 library(testit)
 
-assert('html_view() navigates shared history across app names in a browser', {
+if (has_fun('serverSocket')) assert(
+  'html_view() navigates shared history across app names in a browser',
+  {
   d = tempfile(); dir.create(d)
   on.exit(unlink(d, recursive = TRUE), add = TRUE)
   dir.create(file.path(d, 'a')); dir.create(file.path(d, 'b'))
@@ -100,4 +102,5 @@ assert('html_view() navigates shared history across app names in a browser', {
   s$eval('document.getElementById("xfun-html-view-forward").click()')
   Sys.sleep(2)
   (s$eval('document.getElementById("content").textContent') %==% 'two')
-})
+  }
+)
