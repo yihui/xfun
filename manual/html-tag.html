@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.28">
+<meta name="generator" content="litedown 1.0.29">
 <title>Tools for HTML tags</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.2</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.3</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
@@ -45,7 +45,10 @@
 <code><a href="html-tag.html">html_value()</a></code> adds classes on the value so that it will be treated as raw
 HTML (not escaped by <code>html_tag()</code>), <code><a href="html-tag.html">html_escape()</a></code> escapes special
 characters in HTML, and <code>html_view()</code> launches a browser or viewer to view
-the HTML content.
+the HTML content. Repeated calls to <code>html_view()</code> update the open app and
+keep earlier pages available through Back/Forward controls. All app names
+share the same history, which is held in R memory and limited to the latest
+100 pages by default; change the limit with <code>options(xfun.html_view.max)</code>.
 </p>
 <h2 id="sec:usage" class="unnumbered">Usage</h2>
 <pre><code class="language-r">html_tag(.name, .content = NULL, .attrs = NULL, ...)
@@ -54,7 +57,7 @@ html_value(x)
 
 html_escape(x, attr = FALSE)
 
-html_view(x, name = "xfun-html", ...)</code></pre>
+html_view(x, name = "xfun-html", assets = NULL, ...)</code></pre>
 <h2 id="sec:arguments" class="unnumbered">Arguments</h2>
 <table class="desc-table" role = "presentation">
 <tr><td><code>.name</code></td>
@@ -92,9 +95,20 @@ for tag attributes).</p>
 <td>
 <p>The app name passed to <code><a href="new-app.html">new_app()</a></code>.</p>
 </td></tr>
+<tr><td><code>assets</code></td>
+<td>
+<p>A named character vector mapping URL prefixes to local asset
+directories. For example, with
+<code>assets = c('_lt/' = system.file('www', package = 'lt'))</code>,
+<code>&lt;script src="_lt/lt.js"&gt;&lt;/script&gt;</code> in <code>x</code> loads <code>lt.js</code> from the installed
+<strong>lt</strong> package's <code>www</code> directory. Use a distinct prefix ending in <code>/</code> for
+each directory; <code>_xfun/</code> is used by <code>html_view()</code> itself. Prefixes are
+shared across <code>html_view()</code> calls in the R session, and registering a
+prefix again replaces its directory.</p>
+</td></tr>
 </table>
 <h2 id="sec:value" class="unnumbered">Value</h2>
-<p>A character string.
+<p>A character string. For <code>html_view()</code>, the app URL, invisibly.
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
 <pre><code class="language-r">xfun::html_tag(&quot;a&quot;, &quot;&lt;R Project&gt;&quot;,
@@ -132,7 +146,7 @@ for tag attributes).</p>
 </section>
 <footer><div class="flex-col">
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>

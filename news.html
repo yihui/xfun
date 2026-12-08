@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.28">
+<meta name="generator" content="litedown 1.0.29">
 <title>News</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
@@ -15,7 +15,7 @@
 <meta name="function-index" content="function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="index.html" class="brand">xfun</a> <small class="version">v0.63.2</small>
+<nav class="site-nav"><p><a href="index.html" class="brand">xfun</a> <small class="version">v0.63.3</small>
 <a href="manual.html">Manual</a>
 <a href="news.html">News</a>
 <a href="book/">Book</a>
@@ -200,7 +200,12 @@
 </nav>
 <h2 id="sec:xfun-0-64" class="unnumbered">xfun 0.64</h2>
 <ul>
-<li>Fixed the WebSocket frame parser used by <code>browser_session()</code> and the Chrome DevTools Protocol to handle a 16-bit payload length of exactly 127.</li>
+<li>
+<p><code>html_view()</code> now keeps a shared in-memory history of viewed pages, updates open apps on subsequent calls, and supports local asset directories via its new <code>assets</code> argument.</p>
+</li>
+<li>
+<p>Fixed the WebSocket frame parser used by <code>browser_session()</code> and the Chrome DevTools Protocol to handle a 16-bit payload length of exactly 127.</p>
+</li>
 </ul>
 <h2 id="sec:xfun-0-63" class="unnumbered">xfun 0.63</h2>
 <ul>
@@ -1328,7 +1333,7 @@
 </section>
 <footer><div class="flex-col">
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.28</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
