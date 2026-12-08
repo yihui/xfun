@@ -53,5 +53,8 @@ if (has_fun('serverSocket')) assert(
   )
   (readLines(handler2('/custom/html-view-test-b/_table/nested/table.css')$file) %==%
     'body { color: blue; }')
+
+  handler(prefix, query = c(alive = 'false'))
+  (.html_views$history$alive %==% FALSE)
   }
 )

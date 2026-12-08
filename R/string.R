@@ -509,7 +509,7 @@ html_escape = function(x, attr = FALSE) {
 html_view = function(x, name = 'xfun-html', assets = NULL, ...) {
   st = .html_views$history
   if (is.null(st)) {
-    st = list2env(list(n = 0L, pages = character(), urls = list()))
+    st = list2env(list(n = 0L, pages = character(), urls = list(), alive = NULL))
     .html_views$history = st
   }
   assets = c('_xfun/' = pkg_file('resources'), assets)
@@ -533,8 +533,12 @@ html_view = function(x, name = 'xfun-html', assets = NULL, ...) {
     )
   }
 
-  if (name %in% names(.proxy$apps))
-    return(invisible(st$urls[[name]]))
+  if (name %in% names(.proxy$apps)) {
+    if (!isFALSE(list(...)$open) && identical(st$alive, FALSE)) {
+      stop_app(name)
+      st$alive = NULL
+    } else return(invisible(st$urls[[name]]))
+  }
   st$urls[[name]] = new_app(name, handler, ...)
 }
 
@@ -542,6 +546,10 @@ html_view = function(x, name = 'xfun-html', assets = NULL, ...) {
 
 view_page = function(st, query) {
   nms = names(query)
+  if ('alive' %in% nms) {
+    st$alive = identical(query[['alive']], 'true')
+    return(list(payload = '', `content-type` = 'text/plain'))
+  }
   if ('v' %in% nms && identical(query[['v']], ''))
     return(list(payload = paste0(st$n), `content-type` = 'text/plain'))
   max = max(1L, as.integer(getOption('xfun.html_view.max', 100L)))

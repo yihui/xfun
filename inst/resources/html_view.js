@@ -19,6 +19,12 @@
     if (el.hasAttribute('href')) el.classList.add('xfun-html-view-show');
     setTimeout(() => el.classList.remove('xfun-html-view-show'), 5000);
   }
+  const monitor_alive = (evt, flag) =>
+    addEventListener(evt, e => navigator.sendBeacon(`?alive=${flag()}`));
+  let iframe = true;
+  try { iframe = window.self !== window.top } catch (_) {}
+  iframe ? monitor_alive('visibilitychange', e => !document.hidden) :
+    monitor_alive('pagehide', e => false);
   setInterval(async () => {
     const n = parseInt(await (await fetch('?v=', {cache: 'no-store'})).text(), 10);
     if (n > latest) location.assign(`?v=${n}`);
