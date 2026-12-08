@@ -423,7 +423,10 @@ strip_html = function(x) {
 #' [html_value()] adds classes on the value so that it will be treated as raw
 #' HTML (not escaped by `html_tag()`), [html_escape()] escapes special
 #' characters in HTML, and `html_view()` launches a browser or viewer to view
-#' the HTML content.
+#' the HTML content. Repeated calls to `html_view()` update the open app and
+#' keep earlier pages available through Back/Forward controls. All app names
+#' share the same history, which is held in R memory and limited to the latest
+#' 100 pages by default; change the limit with `options(xfun.html_view.max)`.
 #' @param .name The tag name.
 #' @param .content The content between opening and closing tags. Ignored for
 #'   void tags such as `<img>`. Special characters such as `&`, `<`, and `>`
@@ -433,7 +436,7 @@ strip_html = function(x) {
 #' @param .attrs A named list of attributes.
 #' @param ... For `html_tag()`, named arguments as an alternative way to provide
 #'   attributes. For `html_view()`, other arguments to be passed to [new_app()].
-#' @return A character string.
+#' @return A character string. For `html_view()`, the app URL, invisibly.
 #' @export
 #' @examples
 #' xfun::html_tag("a", "<R Project>",
@@ -475,6 +478,14 @@ html_value = function(x) structure(x, class = .html_class2, lang = '.html')
 #' @param attr Whether to escape `"`, `\r`, and `\n` (which should be escaped
 #'   for tag attributes).
 #' @param name The app name passed to [new_app()].
+#' @param assets A named character vector mapping URL prefixes to local asset
+#'   directories. For example, with
+#'   `assets = c('_lt/' = system.file('www', package = 'lt'))`,
+#'   `<script src="_lt/lt.js"></script>` in `x` loads `lt.js` from the installed
+#'   **lt** package's `www` directory. Use a distinct prefix ending in `/` for
+#'   each directory; `_xfun/` is used by `html_view()` itself. Prefixes are
+#'   shared across `html_view()` calls in the R session, and registering a
+#'   prefix again replaces its directory.
 #' @rdname html_tag
 #' @export
 #' @examples
@@ -495,12 +506,70 @@ html_escape = function(x, attr = FALSE) {
 
 #' @rdname html_tag
 #' @export
-html_view = function(x, name = 'xfun-html', ...) {
-  new_app(name, function(path, ...) {
-    if (dir_exists(path)) list(payload = if (path == '.') one_string(x) else path) else {
-      list(file = normalizePath(path), `content-type` = mime_type(path))
-    }
-  }, ...)
+html_view = function(x, name = 'xfun-html', assets = NULL, ...) {
+  st = .html_views$history
+  if (is.null(st)) {
+    st = list2env(list(n = 0L, pages = character(), urls = list(), alive = NULL))
+    .html_views$history = st
+  }
+  assets = c('_xfun/' = pkg_file('resources'), assets)
+  .html_views$assets[names(assets)] = assets
+
+  v = st$n = st$n + 1L
+  max = max(1L, as.integer(getOption('xfun.html_view.max', 100L)))
+  p = c(st$pages, one_string(x))
+  if (length(p) > max) p = p[-seq_len(length(p) - max)]
+  st$pages = p
+
+  handler = function(path, query, ...) {
+    if (path == '.') return(view_page(st, query))
+    for (prefix in names(.html_views$assets))
+      if (startsWith(path, prefix) &&
+          file.exists(f <- file.path(.html_views$assets[[prefix]],
+            substring(path, nchar(prefix) + 1L))))
+        return(list(file = normalizePath(f), `content-type` = mime_type(f)))
+    if (dir_exists(path)) list(payload = path) else list(
+      file = normalizePath(path), `content-type` = mime_type(path)
+    )
+  }
+
+  if (name %in% names(.proxy$apps)) {
+    if (!isFALSE(list(...)$open) && identical(st$alive, FALSE)) {
+      stop_app(name)
+      st$alive = NULL
+    } else return(invisible(st$urls[[name]]))
+  }
+  st$urls[[name]] = new_app(name, handler, ...)
+}
+
+.html_views = list2env(list(assets = list()))
+
+view_page = function(st, query) {
+  nms = names(query)
+  if ('alive' %in% nms) {
+    st$alive = identical(query[['alive']], 'true')
+    return(list(payload = '', `content-type` = 'text/plain'))
+  }
+  if ('v' %in% nms && identical(query[['v']], ''))
+    return(list(payload = paste0(st$n), `content-type` = 'text/plain'))
+  max = max(1L, as.integer(getOption('xfun.html_view.max', 100L)))
+  min = max(1L, st$n - max + 1L)
+  v = if ('v' %in% nms) suppressWarnings(as.integer(query[['v']])) else st$n
+  v = if (is.na(v)) st$n else min(max(v, min), st$n)
+  page = st$pages[[v - min + 1L]]
+  tail = sprintf('<link rel="stylesheet" href="_xfun/html_view.css">
+<a id="xfun-html-view-back" aria-label="Back"%s><span>&#8249;</span></a>
+<a id="xfun-html-view-forward" aria-label="Forward"%s><span>&#8250;</span></a>
+<script src="_xfun/html_view.js" data-latest="%d"></script>',
+    if (v > min) sprintf(' href="?v=%d"', v - 1) else '',
+    if (v < st$n) sprintf(' href="?v=%d"', v + 1) else '', st$n)
+  p = regexpr('(?i)</body>', page, perl = TRUE)
+  page = if (p[1L] > 0) {
+    paste0(substr(page, 1L, p[1L] - 1L), tail, substr(page, p[1L], nchar(page)))
+  } else {
+    paste0(page, tail)
+  }
+  list(payload = page, `content-type` = 'text/html')
 }
 
 one_string = function(x, ...) paste(x, ..., collapse = '\n')

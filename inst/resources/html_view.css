@@ -1,0 +1,32 @@
+#xfun-html-view-back,
+#xfun-html-view-forward {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 1.5em;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity 0.5s;
+  opacity: 0;
+  &:is(:hover, :focus-visible, .xfun-html-view-show) {
+    opacity: 1;
+    span { color: white; background: #333; }
+    &:not([href]) span { color: #999; background: #eee; }
+  }
+  span {
+    position: absolute;
+    top: var(--xfun-view-center, 50vh);
+    transform: translateY(-50%);
+    padding: .2em .35em;
+    border-radius: .2em;
+  }
+}
+#xfun-html-view-back { left: 0 }
+#xfun-html-view-forward { right: 0 }
+
+body { padding-inline: 3em; }
