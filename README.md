@@ -4,6 +4,7 @@
 [![R-CMD-check](https://github.com/yihui/xfun/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/yihui/xfun/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/yihui/xfun/branch/main/graph/badge.svg)](https://app.codecov.io/gh/yihui/xfun?branch=main)
 [![CRAN release](https://www.r-pkg.org/badges/version/xfun)](https://cran.r-project.org/package=xfun)
+[![xfun status badge](https://yihui.r-universe.dev/xfun/badges/version)](https://yihui.r-universe.dev/xfun)
 [![Build site](https://github.com/yihui/xfun/actions/workflows/litedown-site.yml/badge.svg)](https://github.com/yihui/xfun/actions/workflows/litedown-site.yml)
 <!-- badges: end -->
 
