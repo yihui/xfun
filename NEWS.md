@@ -1,5 +1,7 @@
 # CHANGES IN xfun VERSION 0.64
 
+- `html_view()` now keeps a shared in-memory history of viewed pages, updates open apps on subsequent calls, and supports local asset directories via its new `assets` argument.
+
 - Fixed the WebSocket frame parser used by `browser_session()` and the Chrome DevTools Protocol to handle a 16-bit payload length of exactly 127.
 
 # CHANGES IN xfun VERSION 0.63

@@ -13,7 +13,7 @@ html_value(x)
 
 html_escape(x, attr = FALSE)
 
-html_view(x, name = "xfun-html", ...)
+html_view(x, name = "xfun-html", assets = NULL, ...)
 }
 \arguments{
 \item{.name}{The tag name.}
@@ -36,9 +36,18 @@ attributes. For \code{html_view()}, other arguments to be passed to \code{\link[
 for tag attributes).}
 
 \item{name}{The app name passed to \code{\link[=new_app]{new_app()}}.}
+
+\item{assets}{A named character vector mapping URL prefixes to local asset
+directories. For example, with
+\code{assets = c('_lt/' = system.file('www', package = 'lt'))},
+\verb{<script src="_lt/lt.js"></script>} in \code{x} loads \code{lt.js} from the installed
+\strong{lt} package's \code{www} directory. Use a distinct prefix ending in \code{/} for
+each directory; \verb{_xfun/} is used by \code{html_view()} itself. Prefixes are
+shared across \code{html_view()} calls in the R session, and registering a
+prefix again replaces its directory.}
 }
 \value{
-A character string.
+A character string. For \code{html_view()}, the app URL, invisibly.
 }
 \description{
 Given a tag name, generate an HTML tag with optional attributes and content.
@@ -46,7 +55,10 @@ Given a tag name, generate an HTML tag with optional attributes and content.
 \code{\link[=html_value]{html_value()}} adds classes on the value so that it will be treated as raw
 HTML (not escaped by \code{html_tag()}), \code{\link[=html_escape]{html_escape()}} escapes special
 characters in HTML, and \code{html_view()} launches a browser or viewer to view
-the HTML content.
+the HTML content. Repeated calls to \code{html_view()} update the open app and
+keep earlier pages available through Back/Forward controls. All app names
+share the same history, which is held in R memory and limited to the latest
+100 pages by default; change the limit with \code{options(xfun.html_view.max)}.
 }
 \examples{
 xfun::html_tag("a", "<R Project>",
