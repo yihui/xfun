@@ -12,11 +12,11 @@
   line-height: 1;
   text-decoration: none;
   transition: opacity 0.5s;
-  &:not(:hover):not(:focus-visible):not(.xfun-html-view-show) { opacity: 0 }
-  &:not([href]) { pointer-events: none }
-  &[href]:is(:hover, :focus-visible) span {
-    color: white;
-    background: #333;
+  opacity: 0;
+  &:is(:hover, :focus-visible, .xfun-html-view-show) {
+    opacity: 1;
+    span { color: white; background: #333; }
+    &:not([href]) span { color: #999; background: #eee; }
   }
   span {
     position: absolute;

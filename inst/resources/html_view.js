@@ -17,7 +17,7 @@
     if (el !== back && el !== forward) observer.observe(el);
   for (const el of [back, forward]) {
     if (el.hasAttribute('href')) el.classList.add('xfun-html-view-show');
-    setTimeout(() => el.classList.remove('xfun-html-view-show'), 5000);
+    setTimeout(() => el.classList.remove('xfun-html-view-show'), 3000);
   }
   const monitor_alive = (evt, flag) =>
     addEventListener(evt, e => navigator.sendBeacon(`?alive=${flag()}`));
