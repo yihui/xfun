@@ -517,8 +517,9 @@ html_view = function(x, name = 'xfun-html', assets = NULL, ...) {
 
   v = st$n = st$n + 1L
   max = max(1L, as.integer(getOption('xfun.html_view.max', 100L)))
-  st$pages[[length(st$pages) + 1L]] = one_string(x)
-  if (length(st$pages) > max) st$pages = st$pages[-seq_len(length(st$pages) - max)]
+  p = c(st$pages, one_string(x))
+  if (length(p) > max) p = p[-seq_len(length(p) - max)]
+  st$pages = p
 
   handler = function(path, query, ...) {
     if (path == '.') return(view_page(st, query))
