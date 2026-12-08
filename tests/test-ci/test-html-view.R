@@ -1,6 +1,8 @@
 library(testit)
 
-assert('html_view() serves registered assets and shared, bounded history', {
+if (has_fun('serverSocket')) assert(
+  'html_view() serves registered assets and shared, bounded history',
+  {
   old = list(history = .html_views$history, assets = .html_views$assets)
   opts = options(xfun.html_view.max = 2L, help.ports = random_port())
   d = tempfile(); dir.create(d)
@@ -51,4 +53,5 @@ assert('html_view() serves registered assets and shared, bounded history', {
   )
   (readLines(handler2('/custom/html-view-test-b/_table/nested/table.css')$file) %==%
     'body { color: blue; }')
-})
+  }
+)
