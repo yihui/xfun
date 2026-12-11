@@ -27,7 +27,7 @@ assert('divide_chunk() parses YAML-style chunk options', {
   yaml_like = c('#| label: mine', '#| echo: true', '#| fig.width: 8', '1 + 1')
   res = divide_chunk('r', yaml_like, use_yaml = FALSE)
   (res$options$label %==% 'mine')
-  (isTRUE(res$options$echo))
+  (res$options$echo)
   (res$options$fig.width %==% 8L)
   (res$code %==% '1 + 1')
 })
@@ -36,7 +36,7 @@ assert('divide_chunk() parses CSV-style chunk options', {
   csv_like = c("#| mine, echo = TRUE, fig.width = 8", "1 + 1")
   res = divide_chunk('r', csv_like)
   (res$options$label %==% 'mine')
-  (isTRUE(res$options$echo))
+  (res$options$echo)
   (res$options$fig.width %==% 8)
   (res$code %==% '1 + 1')
 })
@@ -58,7 +58,7 @@ assert('divide_chunk() falls back to #| for non-R engines', {
   # js uses //| but falls back to #| when strict=FALSE
   js_like = c('#| echo: true', 'console.log(1)')
   res = divide_chunk('js', js_like, use_yaml = FALSE)
-  (isTRUE(res$options$echo))
+  (res$options$echo)
   (res$code %==% 'console.log(1)')
   # with strict=TRUE, #| for a non-# engine is an error
   (has_error(divide_chunk('js', js_like, strict = TRUE, use_yaml = FALSE)))
@@ -66,10 +66,24 @@ assert('divide_chunk() falls back to #| for non-R engines', {
 
 assert('divide_chunk() handles block-comment engines (s2 != empty)', {
   # C engine uses /*| */ style: s2 != ''
-  c_like = c('/*| echo: true */', 'int x = 1;')
+  c_like = c('/*| echo: true */', '/*| label: example */', 'int x = 1;')
   res = divide_chunk('c', c_like, use_yaml = FALSE)
-  (isTRUE(res$options$echo))
-  (res$code %==% 'int x = 1;')
+  (res$options$echo)
+  (res$options$label %==% 'example')
+  (res$src %==% c_like[1:2])
+  (res$code %==% c_like[3])
+
+  c_like = c('/*| echo: true', 'label: example', '*/', 'int x = 1; /* value */')
+  res = divide_chunk('c', c_like, use_yaml = FALSE)
+  (res$options$echo)
+  (res$options$label %==% 'example')
+  (res$src %==% c_like[1:3])
+  (res$code %==% c_like[4])
+
+  res = divide_chunk('c', c_like[1:3], use_yaml = FALSE)
+  (res$options$label %==% 'example')
+  (length(res$code) %==% 0L)
+
 })
 
 assert('divide_chunk() only treats lines with both prefix and suffix as options', {
@@ -92,13 +106,20 @@ assert('divide_chunk() only treats lines with both prefix and suffix as options'
   res = divide_chunk('sas', sas[1:2])
   (res$options$label %==% 'a')
   (length(res$code) %==% 0L)
+
+  sas = c('*| echo: false', 'label: a;   ', 'data example;', 'run;')
+  res = divide_chunk('sas', sas, use_yaml = FALSE)
+  (isFALSE(res$options$echo))
+  (res$options$label %==% 'a')
+  (res$src %==% sas[1:2])
+  (res$code %==% sas[3:4])
 })
 
 assert('divide_chunk() strips leading blank line from code', {
   # a blank line immediately after the options block is removed from code
   yaml_like = c('#| echo: true', '', '1 + 1')
   res = divide_chunk('r', yaml_like, use_yaml = FALSE)
-  (isTRUE(res$options$echo))
+  (res$options$echo)
   (res$code %==% '1 + 1')  # blank line stripped
   (length(res$src) %==% 2L)  # blank line moved to src
 })
@@ -107,7 +128,7 @@ assert('divide_chunk() when all lines are option comments', {
   # all lines match #| so n2 = length(code)
   all_opts = c('#| echo: true', '#| eval: false')
   res = divide_chunk('r', all_opts, use_yaml = FALSE)
-  (isTRUE(res$options$echo))
+  (res$options$echo)
   (isFALSE(res$options$eval))
   (length(res$code) %==% 0L)
 })

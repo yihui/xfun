@@ -1,6 +1,6 @@
 # CHANGES IN xfun VERSION 0.64
 
-- `divide_chunk()` no longer treats code lines as chunk options for engines whose options have an end marker (such as `*| key: value;` for SAS) when the code lines also end with that marker (e.g., SAS statements end with `;`). Option lines must now start with the comment prefix as well, so a blank line between the options and the code is no longer necessary.
+- `divide_chunk()` no longer treats code lines as chunk options when the comment end marker is also used in code (such as `;` in SAS). Options can be written as consecutive single-line comments or as one multiline comment; closing delimiters must be at the ends of lines (thanks, @michaelmayer2, #149).
 
 - `html_view()` now keeps a shared in-memory history of viewed pages, updates open apps on subsequent calls, and supports local asset directories via its new `assets` argument.
 
