@@ -104,9 +104,14 @@ get_option_comment = function(engine) {
 #' - `src`: The part of the input that contains the options.
 #' - `code`: The part of the input that contains the code.
 #'
-#' @note Chunk options must be written on _continuous_ lines (i.e., all lines
-#'   must start with the special comment prefix such as `#|`) at the beginning
-#'   of the chunk body.
+#' @note Chunk options must be written at the beginning of the chunk body.
+#'   Consecutive single-line option comments must each start with the special
+#'   comment prefix, such as `#|`. For engines with paired comment delimiters,
+#'   each option line may start with the special prefix and end with the closing
+#'   delimiter. Alternatively, options may be written in one multiline comment,
+#'   with the special prefix on the first line and the closing delimiter on the
+#'   last. A closing delimiter must be at the end of its line (apart from
+#'   whitespace), so code cannot follow it on the same line.
 #' @export
 #' @examples
 #' # parse yaml-like items
@@ -144,13 +149,24 @@ divide_chunk = function(engine, code, strict = FALSE, ...) {
   # must have at least one matched line at the beginning
   if (!i1[[1]]) return(res)
 
+  meta = code
   # end of the pipe comment block
   n2 = if (s2 == '') {
     i2 = TRUE
     if (all(i1)) length(code) else which.min(i1) - 1  # which.min() finds first FALSE
   } else {
-    i2 = endsWith(trimws(code, 'right'), s2)
-    if (i2[1]) which.min(i2) - 1 else which.max(i2)
+    # Trim only lines ending in s2 when extracting options; keep src unchanged.
+    trimmed = trimws(code, 'right')
+    i2 = endsWith(trimmed, s2)
+    meta[i2] = trimmed[i2]
+    # A closed first line means single-line comments; otherwise find the
+    # first closing line of the multiline comment.
+    if (i2[1]) {
+      # Single-line comments: require both delimiters on consecutive lines,
+      # since code lines may also end with s2 (e.g., ; in SAS).
+      i2 = i1 & i2
+      if (all(i2)) length(code) else which.min(i2) - 1
+    } else which.max(i2)
   }
 
   # divide into yaml and code
@@ -158,8 +174,9 @@ divide_chunk = function(engine, code, strict = FALSE, ...) {
 
   # extract meta from comments, then parse it
   c1 = nchar(s1) * i1[i] + 1
-  c2 = nchar(src) - if (s2 == '') 0 else nchar(s2) * i2[i]
-  meta = substr(src, c1, c2)
+  meta = meta[i]
+  c2 = nchar(meta) - if (s2 == '') 0 else nchar(s2) * i2[i]
+  meta = substr(meta, c1, c2)
   # see if the metadata looks like YAML or CSV
   if (grepl('^[^ :]+:($|\\s)', meta[1])) {
     meta = yaml_load(meta, envir = FALSE, ...)

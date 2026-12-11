@@ -32,9 +32,14 @@ chunks) inside a code chunk. This function partitions these options from the
 chunk body.
 }
 \note{
-Chunk options must be written on \emph{continuous} lines (i.e., all lines
-must start with the special comment prefix such as \verb{#|}) at the beginning
-of the chunk body.
+Chunk options must be written at the beginning of the chunk body.
+Consecutive single-line option comments must each start with the special
+comment prefix, such as \verb{#|}. For engines with paired comment delimiters,
+each option line may start with the special prefix and end with the closing
+delimiter. Alternatively, options may be written in one multiline comment,
+with the special prefix on the first line and the closing delimiter on the
+last. A closing delimiter must be at the end of its line (apart from
+whitespace), so code cannot follow it on the same line.
 }
 \examples{
 # parse yaml-like items
