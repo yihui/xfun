@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.3</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.4</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
@@ -83,9 +83,14 @@ comment character.</p>
 </p>
 </li></ul>
 <h2 id="sec:note" class="unnumbered">Note</h2>
-<p>Chunk options must be written on <em>continuous</em> lines (i.e., all lines
-must start with the special comment prefix such as <code>#|</code>) at the beginning
-of the chunk body.
+<p>Chunk options must be written at the beginning of the chunk body.
+Consecutive single-line option comments must each start with the special
+comment prefix, such as <code>#|</code>. For engines with paired comment delimiters,
+each option line may start with the special prefix and end with the closing
+delimiter. Alternatively, options may be written in one multiline comment,
+with the special prefix on the first line and the closing delimiter on the
+last. A closing delimiter must be at the end of its line (apart from
+whitespace), so code cannot follow it on the same line.
 </p>
 <h2 id="sec:examples" class="unnumbered">Examples</h2>
 <pre><code class="language-r"># parse yaml-like items

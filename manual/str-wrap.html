@@ -15,7 +15,7 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.3</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.4</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
@@ -61,16 +61,17 @@ formed by concatenating wrapped strings by <code>\n</code>.
 x = rep(paste(x, collapse = &quot;&quot;), 2)
 strwrap(x, width = 30)
 </code></pre>
-<pre><code>#&gt;  [1] &quot;c r a jk xpedrvveb qz t gt e&quot;  &quot;z cqmpjf pt b hqk c mp n u aj&quot;
-#&gt;  [3] &quot;fid s j e zizopoob nkjl q by&quot;  &quot;y pw n ms hlv v sk qy ym xp&quot;  
-#&gt;  [5] &quot;zv h new gcjxan i g u g n o c&quot; &quot;c r a jk xpedrvveb qz t gt e&quot; 
-#&gt;  [7] &quot;z cqmpjf pt b hqk c mp n u aj&quot; &quot;fid s j e zizopoob nkjl q by&quot; 
-#&gt;  [9] &quot;y pw n ms hlv v sk qy ym xp&quot;   &quot;zv h new gcjxan i g u g n o c&quot;
+<pre><code>#&gt;  [1] &quot;d ni r p o j c b narx uo a f&quot;  &quot;txq xw swn wnab u onxz v ms h&quot;
+#&gt;  [3] &quot;jg g gj ryo ibr py llu ekjt&quot;   &quot;wq nuqfy rn w u vd ddw uzxln&quot; 
+#&gt;  [5] &quot;fg q tkf j ou y rwu kkbz k wx&quot; &quot;g e w d&quot;                      
+#&gt;  [7] &quot;d ni r p o j c b narx uo a f&quot;  &quot;txq xw swn wnab u onxz v ms h&quot;
+#&gt;  [9] &quot;jg g gj ryo ibr py llu ekjt&quot;   &quot;wq nuqfy rn w u vd ddw uzxln&quot; 
+#&gt; [11] &quot;fg q tkf j ou y rwu kkbz k wx&quot; &quot;g e w d&quot;                      
 </code></pre>
 <pre><code class="language-r">xfun::str_wrap(x, width = 30)  # same length as x
 </code></pre>
-<pre><code>#&gt; [1] &quot;c r a jk xpedrvveb qz t gt e\nz cqmpjf pt b hqk c mp n u aj\nfid s j e zizopoob nkjl q by\ny pw n ms hlv v sk qy ym xp\nzv h new gcjxan i g u g n o c&quot;
-#&gt; [2] &quot;c r a jk xpedrvveb qz t gt e\nz cqmpjf pt b hqk c mp n u aj\nfid s j e zizopoob nkjl q by\ny pw n ms hlv v sk qy ym xp\nzv h new gcjxan i g u g n o c&quot;
+<pre><code>#&gt; [1] &quot;d ni r p o j c b narx uo a f\ntxq xw swn wnab u onxz v ms h\njg g gj ryo ibr py llu ekjt\nwq nuqfy rn w u vd ddw uzxln\nfg q tkf j ou y rwu kkbz k wx\ng e w d&quot;
+#&gt; [2] &quot;d ni r p o j c b narx uo a f\ntxq xw swn wnab u onxz v ms h\njg g gj ryo ibr py llu ekjt\nwq nuqfy rn w u vd ddw uzxln\nfg q tkf j ou y rwu kkbz k wx\ng e w d&quot;
 </code></pre>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
 

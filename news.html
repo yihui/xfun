@@ -15,7 +15,7 @@
 <meta name="function-index" content="function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="index.html" class="brand">xfun</a> <small class="version">v0.63.3</small>
+<nav class="site-nav"><p><a href="index.html" class="brand">xfun</a> <small class="version">v0.63.4</small>
 <a href="manual.html">Manual</a>
 <a href="news.html">News</a>
 <a href="book/">Book</a>
@@ -200,6 +200,9 @@
 </nav>
 <h2 id="sec:xfun-0-64" class="unnumbered">xfun 0.64</h2>
 <ul>
+<li>
+<p><code>divide_chunk()</code> no longer treats code lines as chunk options when the comment end marker is also used in code (such as <code>;</code> in SAS). Options can be written as consecutive single-line comments or as one multiline comment; closing delimiters must be at the ends of lines (thanks, <a href="https://github.com/michaelmayer2">@michaelmayer2</a>, <a href="https://github.com/yihui/xfun/issues/149">#149</a>).</p>
+</li>
 <li>
 <p><code>html_view()</code> now keeps a shared in-memory history of viewed pages, updates open apps on subsequent calls, and supports local asset directories via its new <code>assets</code> argument.</p>
 </li>
