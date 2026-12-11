@@ -150,7 +150,13 @@ divide_chunk = function(engine, code, strict = FALSE, ...) {
     if (all(i1)) length(code) else which.min(i1) - 1  # which.min() finds first FALSE
   } else {
     i2 = endsWith(trimws(code, 'right'), s2)
-    if (i2[1]) which.min(i2) - 1 else which.max(i2)
+    if (i2[1]) {
+      # each option line must both start with s1 and end with s2, otherwise
+      # code lines that happen to end with s2 (e.g., `;` in SAS) are taken as
+      # options
+      i2 = i1 & i2
+      if (all(i2)) length(code) else which.min(i2) - 1
+    } else which.max(i2)
   }
 
   # divide into yaml and code

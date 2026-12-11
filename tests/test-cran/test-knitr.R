@@ -72,6 +72,28 @@ assert('divide_chunk() handles block-comment engines (s2 != empty)', {
   (res$code %==% 'int x = 1;')
 })
 
+assert('divide_chunk() only treats lines with both prefix and suffix as options', {
+  # SAS options are written as `*| key: value;`, and SAS statements end with `;`
+  # too, so the end marker alone must not make code lines part of the options
+  sas = c('*| echo: false;', '*| label: a;', '%let x = 1;', 'run;')
+  res = divide_chunk('sas', sas)
+  (res$options$echo %==% FALSE)
+  (res$options$label %==% 'a')
+  (res$src %==% sas[1:2])
+  (res$code %==% sas[3:4])
+  # a single option line
+  res = divide_chunk('sas', c('*| echo: false;', 'run;'))
+  (res$options$echo %==% FALSE)
+  (res$code %==% 'run;')
+  # a blank line after the options is still removed
+  res = divide_chunk('sas', c(sas[1:2], '', sas[3:4]))
+  (res$code %==% sas[3:4])
+  # all lines are options
+  res = divide_chunk('sas', sas[1:2])
+  (res$options$label %==% 'a')
+  (length(res$code) %==% 0L)
+})
+
 assert('divide_chunk() strips leading blank line from code', {
   # a blank line immediately after the options block is removed from code
   yaml_like = c('#| echo: true', '', '1 + 1')

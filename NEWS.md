@@ -1,5 +1,7 @@
 # CHANGES IN xfun VERSION 0.64
 
+- `divide_chunk()` no longer treats code lines as chunk options for engines whose options have an end marker (such as `*| key: value;` for SAS) when the code lines also end with that marker (e.g., SAS statements end with `;`). Option lines must now start with the comment prefix as well, so a blank line between the options and the code is no longer necessary.
+
 - `html_view()` now keeps a shared in-memory history of viewed pages, updates open apps on subsequent calls, and supports local asset directories via its new `assets` argument.
 
 - Fixed the WebSocket frame parser used by `browser_session()` and the Chrome DevTools Protocol to handle a 16-bit payload length of exactly 127.
