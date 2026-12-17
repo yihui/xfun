@@ -212,9 +212,6 @@ post_release = function() {
   i = which(hdr == news)
   if (length(i) == 0) stop('Cannot find the header "', hdr, '" in NEWS.md')
 
-  message('Committing the start of the next version ...')
-  git(c('commit', '-a', '-m', 'start the next version'))
-
   # Step 4: push with tags
   message('Pushing to remote ...')
   git(c('push', '--tags', 'origin', 'HEAD'))
@@ -233,6 +230,10 @@ post_release = function() {
     'release', 'create', sprintf('v%s', ver),
     '--title', sprintf('%s %s', pkg, ver), '--notes-file', f)
   )
+
+  message('Committing the start of the next version ...')
+  git(c('commit', '-a', '-m', 'start the next version [ci skip]'))
+  git(c('push', 'origin', 'HEAD'))
 
   invisible()
 }
