@@ -1,3 +1,6 @@
+# CHANGES IN xfun VERSION 0.65
+
+
 # CHANGES IN xfun VERSION 0.64
 
 - `divide_chunk()` no longer treats code lines as chunk options when the comment end marker is also used in code (such as `;` in SAS). Options can be written as consecutive single-line comments or as one multiline comment; closing delimiters must be at the ends of lines (thanks, @michaelmayer2, #149).
