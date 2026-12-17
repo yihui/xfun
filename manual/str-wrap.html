@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.29">
+<meta name="generator" content="litedown 1.0.31">
 <title>Wrap character vectors</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/default.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/article.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/copy-button.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/heading-anchor.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/pages.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/site.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/prism-xcode.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/prism-xcode.min.css">
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.63.4</small>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.64.1</small>
 <a href="../manual.html">Manual</a>
 <a href="../news.html">News</a>
 <a href="../book/">Book</a>
 <a href="../playground/">Playground</a>
-<span class="pagesjs-toggle"></span>
-<a href="https://github.com/yihui/xfun/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<span class="site-tools">
+<a href="https://github.com/yihui/xfun/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.2-.3-.9.1-1.8 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-.9 1.8-.7 1.8-.7.4.9.2 1.6.1 1.8.4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
 <header class="frontmatter">
 <div class="title"><h1>Wrap character vectors</h1></div>
 
@@ -61,19 +62,19 @@ formed by concatenating wrapped strings by <code>\n</code>.
 x = rep(paste(x, collapse = &quot;&quot;), 2)
 strwrap(x, width = 30)
 </code></pre>
-<pre><code>#&gt;  [1] &quot;d ni r p o j c b narx uo a f&quot;  &quot;txq xw swn wnab u onxz v ms h&quot;
-#&gt;  [3] &quot;jg g gj ryo ibr py llu ekjt&quot;   &quot;wq nuqfy rn w u vd ddw uzxln&quot; 
-#&gt;  [5] &quot;fg q tkf j ou y rwu kkbz k wx&quot; &quot;g e w d&quot;                      
-#&gt;  [7] &quot;d ni r p o j c b narx uo a f&quot;  &quot;txq xw swn wnab u onxz v ms h&quot;
-#&gt;  [9] &quot;jg g gj ryo ibr py llu ekjt&quot;   &quot;wq nuqfy rn w u vd ddw uzxln&quot; 
-#&gt; [11] &quot;fg q tkf j ou y rwu kkbz k wx&quot; &quot;g e w d&quot;                      
+<pre><code>#&gt;  [1] &quot;k jpof r pteh l vfz npi lv&quot;    &quot;iwt v uc v a r tru rxg qyp x&quot; 
+#&gt;  [3] &quot;bk v sj th w qg ko jj j mpd i&quot; &quot;b n c x hv mg wi a x uq q ayr&quot;
+#&gt;  [5] &quot;an by l s b b vse o z ko k&quot;    &quot;xqn f cm&quot;                     
+#&gt;  [7] &quot;k jpof r pteh l vfz npi lv&quot;    &quot;iwt v uc v a r tru rxg qyp x&quot; 
+#&gt;  [9] &quot;bk v sj th w qg ko jj j mpd i&quot; &quot;b n c x hv mg wi a x uq q ayr&quot;
+#&gt; [11] &quot;an by l s b b vse o z ko k&quot;    &quot;xqn f cm&quot;                     
 </code></pre>
 <pre><code class="language-r">xfun::str_wrap(x, width = 30)  # same length as x
 </code></pre>
-<pre><code>#&gt; [1] &quot;d ni r p o j c b narx uo a f\ntxq xw swn wnab u onxz v ms h\njg g gj ryo ibr py llu ekjt\nwq nuqfy rn w u vd ddw uzxln\nfg q tkf j ou y rwu kkbz k wx\ng e w d&quot;
-#&gt; [2] &quot;d ni r p o j c b narx uo a f\ntxq xw swn wnab u onxz v ms h\njg g gj ryo ibr py llu ekjt\nwq nuqfy rn w u vd ddw uzxln\nfg q tkf j ou y rwu kkbz k wx\ng e w d&quot;
+<pre><code>#&gt; [1] &quot;k jpof r pteh l vfz npi lv\niwt v uc v a r tru rxg qyp x\nbk v sj th w qg ko jj j mpd i\nb n c x hv mg wi a x uq q ayr\nan by l s b b vse o z ko k\nxqn f cm&quot;
+#&gt; [2] &quot;k jpof r pteh l vfz npi lv\niwt v uc v a r tru rxg qyp x\nbk v sj th w qg ko jj j mpd i\nb n c x hv mg wi a x uq q ayr\nan by l s b b vse o z ko k\nxqn f cm&quot;
 </code></pre>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/css/manual.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/css/manual.min.css">
 
 </article>
 </main>
@@ -82,15 +83,15 @@ strwrap(x, width = 30)
 </section>
 <footer><div class="flex-col">
 <p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.29</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.31</p>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/sidenotes.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/toc-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/copy-button.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/heading-anchor.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/pages.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/nav-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/prism-lite.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.14/js/link-functions.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.1/js/link-functions.min.js" defer></script>
 </body>
 </html>
