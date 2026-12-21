@@ -57,7 +57,7 @@ full diffs of the logs. If \code{FALSE}, compare the full logs under
 \file{*.Rcheck} and \file{*.Rcheck2}.}
 
 \item{output}{The output Markdown file to which the diffs in check logs will
-be written. If the \pkg{markdown} package is available, the Markdown file
+be written. If the \pkg{litedown} package is available, the Markdown file
 will be converted to HTML, so you can see the diffs more clearly.}
 }
 \value{
@@ -114,7 +114,7 @@ believe it was not your fault) ignore broken packages in the file
 \file{00ignore}, and run \code{xfun::rev_check(pkg)} again to recheck the failed
 packages. Repeat this process until all \file{*.Rcheck} directories are gone.
 
-As an example, I set \code{options(repos = c(CRAN = 'https://cran.rstudio.com'), xfun.rev_check.src_dir = '~/Dropbox/repo')} in \file{.Rprofile}, and
+As an example, I set \code{options(repos = c(CRAN = 'https://cloud.r-project.org'), xfun.rev_check.src_dir = '~/Dropbox/repo')} in \file{.Rprofile}, and
 \verb{R_LIBS_USER=~/R-tmp} in \file{.Renviron}. Then I can run, for example,
 \code{xfun::rev_check('knitr')} repeatedly under a special directory
 \file{~/Downloads/revcheck}. Reverse dependencies and their dependencies will

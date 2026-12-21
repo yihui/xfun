@@ -5,7 +5,7 @@ cran_pkg_dates = function(full = FALSE, maintainer = 'Yihui Xie') {
   info = setNames(vector('list', length(pkgs)), pkgs)
   for (p in pkgs) {
     message('Processing ', p)
-    x = readLines(u <- sprintf('https://cran.rstudio.com/web/packages/%s/', p))
+    x = readLines(u <- sprintf('https://cloud.r-project.org/web/packages/%s/', p))
     i = which(x == '<td>Published:</td>')
     if (length(i) == 0) stop('Cannot find the publishing date from ', u)
     d = as.Date(gsub('</?td>', '', x[i[1] + 1]))

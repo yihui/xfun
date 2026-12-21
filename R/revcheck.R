@@ -47,7 +47,7 @@
 #' \file{00ignore}, and run `xfun::rev_check(pkg)` again to recheck the failed
 #' packages. Repeat this process until all \file{*.Rcheck} directories are gone.
 #'
-#' As an example, I set `options(repos = c(CRAN = 'https://cran.rstudio.com'),
+#' As an example, I set `options(repos = c(CRAN = 'https://cloud.r-project.org'),
 #' xfun.rev_check.src_dir = '~/Dropbox/repo')` in \file{.Rprofile}, and
 #' `R_LIBS_USER=~/R-tmp` in \file{.Renviron}. Then I can run, for example,
 #' `xfun::rev_check('knitr')` repeatedly under a special directory
@@ -218,8 +218,11 @@ rev_check = function(
     }
     check_it()
 
-    if (!clean_Rcheck(d)) {
+    log = check_log(d)
+    if (!clean_Rcheck(d, log)) {
       if (!dir_exists(d)) {dir.create(d); return(timing())}
+      if (length(grep('^[*] checking whether package [^ ]+ can be installed ... ERROR', log)))
+        return(timing())
       # try to install missing LaTeX packages for vignettes if possible, then recheck
       vigs = list.files(
         file.path(d, 'vign_test', p, 'vignettes'), '[.](Rnw|Rmd)$',
@@ -581,12 +584,13 @@ download_tarball = function(p, db = available.packages(type = 'source'), dir = '
   z
 }
 
+check_log = function(dir) read_utf8(file.path(dir, '00check.log'))
+
 # clean up *.Rcheck if there are no warnings, errors, or notes in the log
-clean_Rcheck = function(dir, log = read_utf8(file.path(dir, '00check.log'))) {
+clean_Rcheck = function(dir, log = check_log(dir)) {
   # do not check the status line
   if (length(grep('^Status: ', tail(log, 1)))) log = head(log, -1)
-  if (length(grep('(WARNING|ERROR|NOTE)$', log)) == 0 ||
-      length(grep('[*] checking whether package .+ can be installed ... ERROR', log)))
+  if (length(grep('(WARNING|ERROR|NOTE)$', log)) == 0)
     unlink(dir, recursive = TRUE)
   !dir_exists(dir)
 }
@@ -598,7 +602,7 @@ clean_Rcheck = function(dir, log = read_utf8(file.path(dir, '00check.log'))) {
 #'   full diffs of the logs. If `FALSE`, compare the full logs under
 #'   \file{*.Rcheck} and \file{*.Rcheck2}.
 #' @param output The output Markdown file to which the diffs in check logs will
-#'   be written. If the \pkg{markdown} package is available, the Markdown file
+#'   be written. If the \pkg{litedown} package is available, the Markdown file
 #'   will be converted to HTML, so you can see the diffs more clearly.
 #' @export
 compare_Rcheck = function(status_only = TRUE, output = '00check_diffs.md') {
@@ -631,7 +635,7 @@ compare_Rcheck = function(status_only = TRUE, output = '00check_diffs.md') {
     }
     res = c(
       res, paste('##', p <- sans_ext(d)), '',
-      sprintf('[CRAN version](https://cran.rstudio.com/package=%s) (-) vs current version (+):\n', p),
+      sprintf('[CRAN version](https://cloud.r-project.org/package=%s) (-) vs current version (+):\n', p),
       '```diff', file_diff(f), '```', ''
     )
     if (length(res2 <- cran_check_page(p, NULL))) res = c(
@@ -677,7 +681,7 @@ ignore_deps = function() {
 
 # download a check summary of a package from CRAN
 cran_check_page = function(pkg, con = '00check-cran.log') {
-  u = sprintf('https://cran.rstudio.com/web/checks/check_results_%s.html', pkg)
+  u = sprintf('https://cloud.r-project.org/web/checks/check_results_%s.html', pkg)
   x = read_utf8(u)
   if (length(i <- grep('Check Details', x, ignore.case = TRUE)) == 0) return()
   x = x[i[1]:length(x)]
