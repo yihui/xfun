@@ -221,8 +221,12 @@ rev_check = function(
     log = check_log(d)
     if (!clean_Rcheck(d, log)) {
       if (!dir_exists(d)) {dir.create(d); return(timing())}
-      if (length(grep('^[*] checking whether package [^ ]+ can be installed ... ERROR', log)))
+      if (length(i <- grep('^[*] checking whether package [^ ]+ can be installed ... ERROR', log))) {
+        if (file_exists(f_install <- file.path(d, '00install.out'))) {
+          check_log(d, append(log, read_utf8(f_install), after = i[1]))
+        } else warning('Installation log not found: ', f_install)
         return(timing())
+      }
       # try to install missing LaTeX packages for vignettes if possible, then recheck
       vigs = list.files(
         file.path(d, 'vign_test', p, 'vignettes'), '[.](Rnw|Rmd)$',
@@ -584,7 +588,10 @@ download_tarball = function(p, db = available.packages(type = 'source'), dir = '
   z
 }
 
-check_log = function(dir) read_utf8(file.path(dir, '00check.log'))
+check_log = function(dir, text) {
+  f = file.path(dir, '00check.log')
+  if (missing(text)) read_utf8(f) else write_utf8(text, f)
+}
 
 # clean up *.Rcheck if there are no warnings, errors, or notes in the log
 clean_Rcheck = function(dir, log = check_log(dir)) {
