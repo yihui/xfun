@@ -202,7 +202,7 @@ post_release = function() {
     x
   })
 
-  news = trimws(read_utf8('NEWS.md'))
+  news = trimws(read_utf8('NEWS.md'), which = 'right')
   tpl = news_tpl(news, pkg, ver)
   news_hdr = function(v) sprintf(tpl, pkg, v)
 
