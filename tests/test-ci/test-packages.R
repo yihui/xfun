@@ -77,9 +77,11 @@ assert('pkg_source() makes inst/ files available and keeps them on reload', {
   g = system.file('extdata', 'a.txt', package = pkg)
   (readLines(g) %==% 'a')
   writeLines('b', f)
-  (readLines(g) %==% 'b')
+  # symlinks are not used on Windows
+  if (.Platform$OS.type == 'unix') (readLines(g) %==% 'b')
   pkg_source(path, attach = FALSE)
   (file.exists(f))
+  (length(list.files(file.path(path, 'inst'), recursive = TRUE)) %==% 1L)
   (readLines(system.file('extdata', 'a.txt', package = pkg)) %==% 'b')
 })
 

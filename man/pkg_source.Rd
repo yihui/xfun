@@ -48,6 +48,6 @@ installed package directory and lets base R's own \code{\link[=loadNamespace]{lo
 by R itself, as if the package had been installed. It also has no
 dependencies. The price is that it supports less than \code{pkgload} does
 (e.g., no \code{LazyData}, and \code{system.file()} points to symbolic links to
-\verb{inst/} in a temporary directory (or copies of them if symbolic links
-are unavailable) rather than to the source tree itself).
+\verb{inst/} in a temporary directory (copies on Windows, so changes in
+\verb{inst/} require reloading there) rather than to the source tree itself).
 }

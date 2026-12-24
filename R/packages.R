@@ -138,8 +138,8 @@ pkg_load2 = function(...) pkg_load(..., install = TRUE)
 #'   by R itself, as if the package had been installed. It also has no
 #'   dependencies. The price is that it supports less than `pkgload` does
 #'   (e.g., no `LazyData`, and `system.file()` points to symbolic links to
-#'   `inst/` in a temporary directory (or copies of them if symbolic links
-#'   are unavailable) rather than to the source tree itself).
+#'   `inst/` in a temporary directory (copies on Windows, so changes in
+#'   `inst/` require reloading there) rather than to the source tree itself).
 #' @export
 pkg_source = function(
   path = '.', export_all = TRUE, attach = TRUE, quiet = FALSE
@@ -202,15 +202,18 @@ pkg_source = function(
   unload_deps(pkg)
   # unloadNamespace() doesn't unload DLLs (packages do it in .onUnload); a DLL
   # must be unloaded before it can be replaced (especially on Windows)
+  # DLLs live in libs/<arch>/ on Windows
+  libs = file.path(dest, 'libs', if (nzchar(.Platform$r_arch)) .Platform$r_arch)
   old_dll = getLoadedDLLs()[[pkg]][['path']]
   if (!is.null(old_dll) && dir.exists(dest) && same_path(
-    dirname(dirname(old_dll)), dest
+    dirname(old_dll), libs
   )) library.dynam.unload(pkg, dest)
   unlink(dest, recursive = TRUE)
-  for (d in c('R', 'Meta', if (length(dll)) 'libs'))
-    dir_create(file.path(dest, d))
-  # symlink inst/ and data/ so that changes are visible without reloading (copy
-  # them if symlinks are unavailable, e.g., Windows without the privilege)
+  for (d in c(file.path(dest, c('R', 'Meta')), if (length(dll)) libs))
+    dir_create(d)
+  # symlink inst/ and data/ so that changes are visible without reloading; copy
+  # them on Windows, where directory symlinks are junctions that unlink() cannot
+  # delete (so a reload would create links inside the source directory)
   from = c(
     list.files(
       file.path(path, 'inst'), full.names = TRUE, all.files = TRUE, no.. = TRUE
@@ -219,10 +222,10 @@ pkg_source = function(
   )
   for (f in from) {
     to = file.path(dest, basename(f))
-    if (!suppressWarnings(file.symlink(f, to)))
+    if (.Platform$OS.type != 'unix' || !suppressWarnings(file.symlink(f, to)))
       file.copy(f, dest, recursive = TRUE)
   }
-  if (length(dll)) file.copy(dll, file.path(dest, 'libs'))
+  if (length(dll)) file.copy(dll, libs)
   file.copy(file.path(path, 'DESCRIPTION'), dest)
   # loadNamespace() refuses to load a package with libs/ unless its
   # Meta/features.rds has the internals ID of the running R; the ID is only
