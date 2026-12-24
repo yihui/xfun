@@ -203,7 +203,8 @@ pkg_source = function(
   # unloadNamespace() doesn't unload DLLs (packages do it in .onUnload); a DLL
   # must be unloaded before it can be replaced (especially on Windows)
   # DLLs live in libs/<arch>/ on Windows
-  libs = file.path(dest, 'libs', if (nzchar(.Platform$r_arch)) .Platform$r_arch)
+  libs = file.path(dest, 'libs')
+  if (nzchar(.Platform$r_arch)) libs = file.path(libs, .Platform$r_arch)
   old_dll = getLoadedDLLs()[[pkg]][['path']]
   if (!is.null(old_dll) && dir.exists(dest) && same_path(
     dirname(old_dll), libs
