@@ -140,9 +140,7 @@ pkg_load2 = function(...) pkg_load(..., install = TRUE)
 #'   `inst/` in a temporary directory (copies on Windows, so changes in
 #'   `inst/` require reloading there) rather than to the source tree itself).
 #' @export
-pkg_source = function(
-  path = '.', export_all = TRUE, attach = TRUE
-) {
+pkg_source = function(path = '.', export_all = TRUE, attach = TRUE) {
   path = normalizePath(path, '/', mustWork = TRUE)
   desc = read.dcf(file.path(path, 'DESCRIPTION'))[1, ]
   pkg = desc[['Package']]
@@ -170,7 +168,7 @@ pkg_source = function(
     # make only compares timestamps by the second on some systems, so delete
     # the objects and library to rebuild explicitly (all objects if a
     # non-source file changed)
-    objs = if (all(grepl(src_re, files))) grep_sub(src_re, '.o', files) else
+    objs = if (all(grepl(src_re, files))) sub(src_re, '.o', files) else
       list.files(build, '[.]o$', recursive = TRUE)
     lib_file = paste0(pkg, .Platform$dynlib.ext)
     unlink(file.path(build, c(objs, if (length(files)) lib_file)))
@@ -280,7 +278,7 @@ dep_names = function(x) {
 unload_deps = function(pkg) {
   if (!isNamespaceLoaded(pkg)) return()
   deps = getNamespaceUsers(pkg)
-  for (a in sub('^package:', '', grep('^package:', search(), value = TRUE))) {
+  for (a in grep_sub('^package:', '', search())) {
     d = suppressWarnings(packageDescription(a, fields = 'Depends'))
     if (pkg %in% dep_names(d)) deps = c(deps, a)
   }
