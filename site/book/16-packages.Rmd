@@ -123,7 +123,7 @@ compiler output is shown and the previously loaded version stays in place.
 The limitations: there is no `configure` script, no `LazyData`, and no roxygen
 processing. `system.file()` points to a temporary directory that links to
 `inst/` (copied on Windows, where you need to reload after changing `inst/`).
-Packages that depend on the reloaded package are unloaded, and not loaded again.
+Packages that depend on the reloaded package are unloaded and loaded again, and the attached ones are attached at the same positions on the search path.
 
 ## Build and install {#sec:grp-pkg-install}
 

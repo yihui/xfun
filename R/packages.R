@@ -112,8 +112,9 @@ pkg_load2 = function(...) pkg_load(..., install = TRUE)
 #' reloaded quickly after its source files are modified. Native code in `src/`
 #' is compiled with `R CMD SHLIB` in a fixed build directory, so unchanged
 #' source files are not recompiled. If the package is already loaded, it is
-#' unloaded first, together with all loaded packages that depend on it (they
-#' will not be reloaded automatically).
+#' unloaded first, together with all loaded packages that depend on it; these
+#' packages are reloaded afterwards, and the packages that were attached are
+#' attached again at their original positions on the search path.
 #'
 #' The package is loaded by [loadNamespace()] from a minimal installed
 #' layout: `DESCRIPTION`, `NAMESPACE`, the contents of `inst/` and `data/`, the
@@ -125,7 +126,8 @@ pkg_load2 = function(...) pkg_load(..., install = TRUE)
 #' @param export_all Whether to export all objects (including those starting
 #'   with a dot, except for internal ones such as `.__NAMESPACE__.`), in
 #'   addition to the exports declared in `NAMESPACE`.
-#' @param attach Whether to attach the package to the search path.
+#' @param attach Whether to attach the package to the search path (a package
+#'   that is already attached always stays attached).
 #' @return The package namespace, invisibly.
 #' @seealso `pkgload::load_all()` (also `devtools::load_all()`) has a similar
 #'   purpose but works differently. It constructs the namespace environment by
@@ -189,7 +191,8 @@ pkg_source = function(path = '.', export_all = TRUE, attach = TRUE) {
     file.path(build, lib_file)
   }
 
-  unload_deps(pkg)
+  snap = search()
+  old = unload_deps(pkg)
   # unloadNamespace() doesn't unload DLLs (packages do it in .onUnload); a DLL
   # must be unloaded before it can be replaced (especially on Windows)
   # DLLs live in libs/<arch>/ on Windows
@@ -263,8 +266,22 @@ pkg_source = function(path = '.', export_all = TRUE, attach = TRUE) {
     LinkingTo = deps('LinkingTo')
   ), file.path(dest, 'Meta', 'package.rds'))
 
-  if (attach) library(pkg, lib.loc = lib, character.only = TRUE) else
-    loadNamespace(pkg, lib.loc = lib)
+  loadNamespace(pkg, lib.loc = lib)
+  # reload the packages unloaded above (dependencies first), and restore their
+  # positions on the search path (in the ascending order of positions)
+  old$pos = match(sprintf('package:%s', old$name), snap)
+  for (i in rev(seq_len(nrow(old)))) if (old$name[i] != pkg) tryCatch(
+    loadNamespace(old$name[i], lib.loc = old$lib[i]),
+    error = function(e) warning(
+      "Failed to reload '", old$name[i], "': ", conditionMessage(e),
+      call. = FALSE
+    )
+  )
+  old = old[!is.na(old$pos), ]
+  for (i in order(old$pos)) if (isNamespaceLoaded(old$name[i]))
+    attachNamespace(old$name[i], min(old$pos[i], length(search())))
+  if (attach && !paste0('package:', pkg) %in% search())
+    library(pkg, lib.loc = lib, character.only = TRUE)
   invisible(asNamespace(pkg))
 }
 
@@ -274,16 +291,20 @@ dep_names = function(x) {
   sub('\\s*\\(.*', '', trimws(x))
 }
 
-# unload a package and loaded/attached packages that depend on it
+# unload a package and loaded/attached packages that depend on it; return their
+# names and library paths in the order of unloading
 unload_deps = function(pkg) {
-  if (!isNamespaceLoaded(pkg)) return()
+  if (!isNamespaceLoaded(pkg)) return(data.frame(name = character(), lib = character()))
   deps = getNamespaceUsers(pkg)
   for (a in grep_sub('^package:', '', search())) {
     d = suppressWarnings(packageDescription(a, fields = 'Depends'))
     if (pkg %in% dep_names(d)) deps = c(deps, a)
   }
-  for (d in unique(deps)) unload_deps(d)
+  res = NULL
+  for (d in unique(deps)) res = rbind(res, unload_deps(d))
+  lib = dirname(getNamespaceInfo(pkg, 'path'))
   unloadNamespace(pkg)
+  rbind(res, data.frame(name = pkg, lib = lib))
 }
 
 pkg_require = function(pkgs, which = length(sys.calls()) - 1) {

@@ -13,7 +13,8 @@ pkg_source(path = ".", export_all = TRUE, attach = TRUE)
 with a dot, except for internal ones such as \code{.__NAMESPACE__.}), in
 addition to the exports declared in \code{NAMESPACE}.}
 
-\item{attach}{Whether to attach the package to the search path.}
+\item{attach}{Whether to attach the package to the search path (a package
+that is already attached always stays attached).}
 }
 \value{
 The package namespace, invisibly.
@@ -24,8 +25,9 @@ Simulate \verb{R CMD INSTALL} into a fixed directory of the current R session
 reloaded quickly after its source files are modified. Native code in \verb{src/}
 is compiled with \verb{R CMD SHLIB} in a fixed build directory, so unchanged
 source files are not recompiled. If the package is already loaded, it is
-unloaded first, together with all loaded packages that depend on it (they
-will not be reloaded automatically).
+unloaded first, together with all loaded packages that depend on it; these
+packages are reloaded afterwards, and the packages that were attached are
+attached again at their original positions on the search path.
 }
 \details{
 The package is loaded by \code{\link[=loadNamespace]{loadNamespace()}} from a minimal installed

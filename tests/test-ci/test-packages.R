@@ -54,6 +54,7 @@ assert('pkg_source() loads packages with compiled code and reloads them', {
   c_code(100L)
   (unname(pkg_source(path)$foo()) %==% 101)
   c_code(200L)
+  unloadNamespace(pkg)
   (unname(pkg_source(path, attach = FALSE)$foo()) %==% 201)
   (!paste0('package:', pkg) %in% search())
   # a compilation error must not break the loaded package
@@ -85,7 +86,7 @@ assert('pkg_source() makes inst/ files available and keeps them on reload', {
   (readLines(system.file('extdata', 'a.txt', package = pkg)) %==% 'b')
 })
 
-assert('pkg_source() unloads loaded packages that depend on the target', {
+assert('pkg_source() reloads packages that depend on the target', {
   pkgs = paste0('xfun', c('target', 'dependent'), Sys.getpid())
   dirs = replicate(2, tempfile())
   on.exit({
@@ -103,7 +104,22 @@ assert('pkg_source() unloads loaded packages that depend on the target', {
   pkg_source(dirs[1], attach = FALSE)
   (pkg_source(dirs[2])$bar() %==% 'old')
   writeLines("foo = function() 'new'", file.path(dirs[1], 'R', 'a.R'))
+  s1 = search()
   pkg_source(dirs[1], attach = FALSE)
-  (!isNamespaceLoaded(pkgs[2]))
-  (asNamespace(pkgs[1])$foo() %==% 'new')
+  # the dependent is reloaded, and is still attached at the same position
+  (asNamespace(pkgs[2])$bar() %==% 'new')
+  (search() %==% s1)
+  # a loaded (but not attached) dependent stays unattached
+  detach(paste0('package:', pkgs[2]), character.only = TRUE)
+  s2 = search()
+  writeLines("foo = function() 'newer'", file.path(dirs[1], 'R', 'a.R'))
+  pkg_source(dirs[1], attach = FALSE)
+  (asNamespace(pkgs[2])$bar() %==% 'newer')
+  (search() %==% s2)
+  # an attached target keeps its position even if attach = FALSE
+  pkg_source(dirs[1])
+  s3 = search()
+  (s3[2] %==% paste0('package:', pkgs[1]))
+  pkg_source(dirs[1], attach = FALSE)
+  (search() %==% s3)
 })
