@@ -40,7 +40,7 @@ assert('pkg_source() loads packages with compiled code and reloads them', {
   ), file.path(path, 'src', 'init.c'))
   r_code(0L); c_code(42L)
 
-  ns = pkg_source(path, quiet = TRUE)
+  ns = pkg_source(path)
   (unname(ns$foo()) %==% 42)
   (ns$hooked)
   (exists('.hidden', paste0('package:', pkg)))
@@ -49,16 +49,16 @@ assert('pkg_source() loads packages with compiled code and reloads them', {
 
   # modify R code
   r_code(1L)
-  (unname(pkg_source(path, quiet = TRUE)$foo()) %==% 43)
+  (unname(pkg_source(path)$foo()) %==% 43)
   # modify C code: the shared library must be rebuilt and reloaded
   c_code(100L)
-  (unname(pkg_source(path, quiet = TRUE)$foo()) %==% 101)
+  (unname(pkg_source(path)$foo()) %==% 101)
   c_code(200L)
-  (unname(pkg_source(path, attach = FALSE, quiet = TRUE)$foo()) %==% 201)
+  (unname(pkg_source(path, attach = FALSE)$foo()) %==% 201)
   (!paste0('package:', pkg) %in% search())
   # a compilation error must not break the loaded package
   writeLines('syntax error', file.path(path, 'src', 'init.c'))
-  (has_error(suppressMessages(pkg_source(path, quiet = TRUE))))
+  (has_error(suppressMessages(pkg_source(path))))
   (unname(asNamespace(pkg)$foo()) %==% 201)
 })
 

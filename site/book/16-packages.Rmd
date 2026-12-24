@@ -102,6 +102,29 @@ you rely on this:
 pkg_load2("jsonlite", "yaml")  # install if needed, load without attaching
 ```
 
+### Load a package from its source directory {#sec:pkg-source}
+
+`pkg_source()` loads a package straight from its source directory, in the spirit
+of `devtools::load_all()` but without any dependencies. It simulates `R CMD
+INSTALL` in a temporary directory, so base R's `library()` does the actual
+loading. Native code in `src/` is compiled with `R CMD SHLIB`, and a DLL that
+is already loaded is unloaded before being replaced. Call it again after each
+edit to reload the package:
+
+```r
+pkg_source()                   # load the package in the current directory
+pkg_source("path/to/pkg", attach = FALSE)  # load without attaching
+```
+
+By default (`export_all = TRUE`), everything in the namespace is exported, so
+you can test internal functions directly. If the compilation fails, the
+compiler output is shown and the previously loaded version stays in place.
+
+The limitations: there is no `configure` script, no `LazyData`, and no roxygen
+processing. `system.file()` points to a temporary directory that links to
+`inst/` (copied on Windows, where you need to reload after changing `inst/`).
+Packages that depend on the reloaded package are unloaded, and not loaded again.
+
 ## Build and install {#sec:grp-pkg-install}
 
 Install from source, and repair installations after an R upgrade.

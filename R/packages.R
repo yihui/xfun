@@ -126,7 +126,6 @@ pkg_load2 = function(...) pkg_load(..., install = TRUE)
 #'   with a dot, except for internal ones such as `.__NAMESPACE__.`), in
 #'   addition to the exports declared in `NAMESPACE`.
 #' @param attach Whether to attach the package to the search path.
-#' @param quiet Whether to suppress the compiler output (unless it failed).
 #' @return The package namespace, invisibly.
 #' @seealso `pkgload::load_all()` (also `devtools::load_all()`) has a similar
 #'   purpose but works differently. It constructs the namespace environment by
@@ -142,15 +141,12 @@ pkg_load2 = function(...) pkg_load(..., install = TRUE)
 #'   `inst/` require reloading there) rather than to the source tree itself).
 #' @export
 pkg_source = function(
-  path = '.', export_all = TRUE, attach = TRUE, quiet = FALSE
+  path = '.', export_all = TRUE, attach = TRUE
 ) {
   path = normalizePath(path, '/', mustWork = TRUE)
   desc = read.dcf(file.path(path, 'DESCRIPTION'))[1, ]
   pkg = desc[['Package']]
-  pkgs = function(x) {
-    x = if (is.na(desc[x])) character() else strsplit(desc[[x]], ',')[[1]]
-    sub('\\s*\\(.*', '', trimws(x))
-  }
+  pkgs = function(x) dep_names(desc[x])
   root = file.path(tempdir(), 'pkg_source')
   lib = file.path(root, 'lib'); dest = file.path(lib, pkg)
   build = file.path(root, 'build', pkg)
@@ -174,7 +170,7 @@ pkg_source = function(
     # make only compares timestamps by the second on some systems, so delete
     # the objects and library to rebuild explicitly (all objects if a
     # non-source file changed)
-    objs = if (all(grepl(src_re, files))) sub(src_re, '.o', files) else
+    objs = if (all(grepl(src_re, files))) grep_sub(src_re, '.o', files) else
       list.files(build, '[.]o$', recursive = TRUE)
     lib_file = paste0(pkg, .Platform$dynlib.ext)
     unlink(file.path(build, c(objs, if (length(files)) lib_file)))
@@ -182,21 +178,17 @@ pkg_source = function(
       if ((d <- system.file('include', package = p)) == '') '' else
         paste0('-I"', d, '"')
     }, '')
-    Sys.setenv(CLINK_CPPFLAGS = paste(inc[inc != ''], collapse = ' '))
-    on.exit(Sys.unsetenv('CLINK_CPPFLAGS'), add = TRUE)
-    owd = setwd(build); on.exit(setwd(owd), add = TRUE)
-    dll = lib_file
-    out = system2(
-      file.path(R.home('bin'), 'R'),
-      c('CMD', 'SHLIB', '-o', dll, list.files(
-        '.', src_re, recursive = TRUE
-      )), stdout = TRUE, stderr = TRUE
-    )
-    failed = !is.null(attr(out, 'status'))
-    if (failed || !quiet) message(paste(out, collapse = '\n'))
-    if (failed) stop('Failed to compile the native code of ', pkg)
-    setwd(owd)
-    file.path(build, dll)
+    v = set_envvar(c(CLINK_CPPFLAGS = paste(inc[inc != ''], collapse = ' ')))
+    on.exit(set_envvar(v), add = TRUE)
+    out = in_dir(build, Rcmd(
+      c('SHLIB', '-o', lib_file, all_files(src_re, '.', full.names = FALSE)),
+      stdout = TRUE, stderr = TRUE
+    ))
+    if (!is.null(attr(out, 'status'))) {
+      message(paste(out, collapse = '\n'))
+      stop('Failed to compile the native code of ', pkg)
+    }
+    file.path(build, lib_file)
   }
 
   unload_deps(pkg)
@@ -237,9 +229,9 @@ pkg_source = function(
   )
 
   ns = file.path(path, 'NAMESPACE')
-  writeLines(
+  write_utf8(
     c(
-      if (file.exists(ns)) readLines(ns),
+      if (file.exists(ns)) read_utf8(ns),
       if (export_all) "exportPattern('^([^.]|[.]($|[^_]|_($|[^_])))')"
     ),
     file.path(dest, 'NAMESPACE')
@@ -278,15 +270,19 @@ pkg_source = function(
   invisible(asNamespace(pkg))
 }
 
+# package names in a dependency field (without version requirements)
+dep_names = function(x) {
+  x = if (is.na(x)) character() else strsplit(as.character(x), ',')[[1]]
+  sub('\\s*\\(.*', '', trimws(x))
+}
+
 # unload a package and loaded/attached packages that depend on it
 unload_deps = function(pkg) {
   if (!isNamespaceLoaded(pkg)) return()
   deps = getNamespaceUsers(pkg)
   for (a in sub('^package:', '', grep('^package:', search(), value = TRUE))) {
     d = suppressWarnings(packageDescription(a, fields = 'Depends'))
-    d = as.character(d)
-    if (pkg %in% sub('\\s*\\(.*', '', trimws(strsplit(d, ',')[[1]])))
-      deps = c(deps, a)
+    if (pkg %in% dep_names(d)) deps = c(deps, a)
   }
   for (d in unique(deps)) unload_deps(d)
   unloadNamespace(pkg)

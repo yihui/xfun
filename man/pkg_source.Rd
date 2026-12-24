@@ -4,7 +4,7 @@
 \alias{pkg_source}
 \title{Load a package from its source directory}
 \usage{
-pkg_source(path = ".", export_all = TRUE, attach = TRUE, quiet = FALSE)
+pkg_source(path = ".", export_all = TRUE, attach = TRUE)
 }
 \arguments{
 \item{path}{The package source directory.}
@@ -14,8 +14,6 @@ with a dot, except for internal ones such as \code{.__NAMESPACE__.}), in
 addition to the exports declared in \code{NAMESPACE}.}
 
 \item{attach}{Whether to attach the package to the search path.}
-
-\item{quiet}{Whether to suppress the compiler output (unless it failed).}
 }
 \value{
 The package namespace, invisibly.
