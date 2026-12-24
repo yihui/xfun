@@ -272,9 +272,8 @@ pkg_source = function(path = '.', export_all = TRUE, attach = TRUE) {
   old$pos = match(sprintf('package:%s', old$name), snap)
   for (i in rev(seq_len(nrow(old)))) if (old$name[i] != pkg) tryCatch(
     loadNamespace(old$name[i], lib.loc = old$lib[i]),
-    error = function(e) warning(
-      "Failed to reload '", old$name[i], "': ", conditionMessage(e),
-      call. = FALSE
+    error = function(e) warning2(
+      "Failed to reload '", old$name[i], "': ", conditionMessage(e)
     )
   )
   old = old[!is.na(old$pos), ]
