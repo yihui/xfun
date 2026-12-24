@@ -294,9 +294,7 @@ dep_names = function(x) {
 # unload a package and loaded/attached packages that depend on it; return their
 # names and library paths in the order of unloading
 unload_deps = function(pkg) {
-  if (!isNamespaceLoaded(pkg)) return(data.frame(
-    name = character(), lib = character(), stringsAsFactors = FALSE
-  ))
+  if (!isNamespaceLoaded(pkg)) return(data.frame(name = character(), lib = character()))
   deps = getNamespaceUsers(pkg)
   for (a in grep_sub('^package:', '', search())) {
     d = suppressWarnings(packageDescription(a, fields = 'Depends'))
@@ -306,7 +304,7 @@ unload_deps = function(pkg) {
   for (d in unique(deps)) res = rbind(res, unload_deps(d))
   lib = dirname(getNamespaceInfo(pkg, 'path'))
   unloadNamespace(pkg)
-  rbind(res, data.frame(name = pkg, lib = lib, stringsAsFactors = FALSE))
+  rbind(res, data.frame(name = pkg, lib = lib))
 }
 
 pkg_require = function(pkgs, which = length(sys.calls()) - 1) {
