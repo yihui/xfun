@@ -105,6 +105,189 @@ pkg_attach2 = function(...) pkg_attach(..., install = TRUE)
 #' @export
 pkg_load2 = function(...) pkg_load(..., install = TRUE)
 
+#' Load a package from its source directory
+#'
+#' Simulate `R CMD INSTALL` into a fixed directory of the current R session
+#' (without calling it), and load or attach the result, so a package can be
+#' reloaded quickly after its source files are modified. Native code in `src/`
+#' is compiled with `R CMD SHLIB` in a fixed build directory, so unchanged
+#' source files are not recompiled. If the package is already loaded, it is
+#' unloaded first, together with all loaded packages that depend on it (they
+#' will not be reloaded automatically).
+#'
+#' The package is loaded by [loadNamespace()] from a minimal installed
+#' layout: `DESCRIPTION`, `NAMESPACE`, the contents of `inst/` and `data/`, the
+#' shared library, and `R/` code (sourced from the original files, so that
+#' source references and `R/sysdata.rda` work). Not supported: `configure`
+#' scripts, lazy data (`LazyData`), roxygen comments, and other files that
+#' `R CMD INSTALL` would process (such as `man/` and vignettes).
+#' @param path The package source directory.
+#' @param export_all Whether to export all objects (including those starting
+#'   with a dot, except for internal ones such as `.__NAMESPACE__.`), in
+#'   addition to the exports declared in `NAMESPACE`.
+#' @param attach Whether to attach the package to the search path.
+#' @param quiet Whether to suppress the compiler output (unless it failed).
+#' @return The package namespace, invisibly.
+#' @seealso `pkgload::load_all()` (also `devtools::load_all()`) has a similar
+#'   purpose but works differently. It constructs the namespace environment by
+#'   itself, sources the code into it, and patches base R functions (e.g.,
+#'   `library.dynam()` and `system.file()`) for the loaded package. This
+#'   function does not construct namespaces; it only prepares a minimal
+#'   installed package directory and lets base R's own [loadNamespace()] and
+#'   [library()] load it, so imports, S3 methods, hooks, and DLLs are handled
+#'   by R itself, as if the package had been installed. It also has no
+#'   dependencies. The price is that it supports less than `pkgload` does
+#'   (e.g., no `LazyData`, and `system.file()` points to symbolic links to
+#'   `inst/` in a temporary directory (or copies of them if symbolic links
+#'   are unavailable) rather than to the source tree itself).
+#' @export
+pkg_source = function(
+  path = '.', export_all = TRUE, attach = TRUE, quiet = FALSE
+) {
+  path = normalizePath(path, '/', mustWork = TRUE)
+  desc = read.dcf(file.path(path, 'DESCRIPTION'))[1, ]
+  pkg = desc[['Package']]
+  pkgs = function(x) {
+    x = if (is.na(desc[x])) character() else strsplit(desc[[x]], ',')[[1]]
+    sub('\\s*\\(.*', '', trimws(x))
+  }
+  root = file.path(tempdir(), 'pkg_source')
+  lib = file.path(root, 'lib'); dest = file.path(lib, pkg)
+  build = file.path(root, 'build', pkg)
+
+  dll = if (dir.exists(src <- file.path(path, 'src'))) {
+    src_re = '[.](c|cc|cpp|cxx|f|f90|f95|m|mm)$'
+    dir_create(build)
+    # copy only changed files (with new timestamps, so make rebuilds them), and
+    # remove stale sources
+    files = list.files(src, recursive = TRUE, all.files = TRUE)
+    old = list.files(build, recursive = TRUE, all.files = TRUE)
+    stale = setdiff(old, files)
+    unlink(file.path(build, stale[!grepl('[.](o|obj|so|dll|dylib|a)$', stale)]))
+    same = vapply(files, function(f) {
+      f2 = file.path(build, f)
+      file.exists(f2) && identical(read_bin(file.path(src, f)), read_bin(f2))
+    }, logical(1))
+    files = files[!same]
+    for (d in unique(dirname(files))) dir_create(file.path(build, d))
+    file.copy(file.path(src, files), file.path(build, files), overwrite = TRUE)
+    # make only compares timestamps by the second on some systems, so delete
+    # the objects and library to rebuild explicitly (all objects if a
+    # non-source file changed)
+    objs = if (all(grepl(src_re, files))) sub(src_re, '.o', files) else
+      list.files(build, '[.]o$', recursive = TRUE)
+    lib_file = paste0(pkg, .Platform$dynlib.ext)
+    unlink(file.path(build, c(objs, if (length(files)) lib_file)))
+    inc = vapply(pkgs('LinkingTo'), function(p) {
+      if ((d <- system.file('include', package = p)) == '') '' else
+        paste0('-I"', d, '"')
+    }, '')
+    Sys.setenv(CLINK_CPPFLAGS = paste(inc[inc != ''], collapse = ' '))
+    on.exit(Sys.unsetenv('CLINK_CPPFLAGS'), add = TRUE)
+    owd = setwd(build); on.exit(setwd(owd), add = TRUE)
+    dll = lib_file
+    out = system2(
+      file.path(R.home('bin'), 'R'),
+      c('CMD', 'SHLIB', '-o', dll, list.files(
+        '.', src_re, recursive = TRUE
+      )), stdout = TRUE, stderr = TRUE
+    )
+    failed = !is.null(attr(out, 'status'))
+    if (failed || !quiet) message(paste(out, collapse = '\n'))
+    if (failed) stop('Failed to compile the native code of ', pkg)
+    setwd(owd)
+    file.path(build, dll)
+  }
+
+  unload_deps(pkg)
+  # unloadNamespace() doesn't unload DLLs (packages do it in .onUnload); a DLL
+  # must be unloaded before it can be replaced (especially on Windows)
+  old_dll = getLoadedDLLs()[[pkg]][['path']]
+  if (!is.null(old_dll) && dir.exists(dest) && same_path(
+    dirname(dirname(old_dll)), dest
+  )) library.dynam.unload(pkg, dest)
+  unlink(dest, recursive = TRUE)
+  for (d in c('R', 'Meta', if (length(dll)) 'libs'))
+    dir_create(file.path(dest, d))
+  # symlink inst/ and data/ so that changes are visible without reloading (copy
+  # them if symlinks are unavailable, e.g., Windows without the privilege)
+  from = c(
+    list.files(
+      file.path(path, 'inst'), full.names = TRUE, all.files = TRUE, no.. = TRUE
+    ),
+    file.path(path, 'data')[dir.exists(file.path(path, 'data'))]
+  )
+  for (f in from) {
+    to = file.path(dest, basename(f))
+    if (!suppressWarnings(file.symlink(f, to)))
+      file.copy(f, dest, recursive = TRUE)
+  }
+  if (length(dll)) file.copy(dll, file.path(dest, 'libs'))
+  file.copy(file.path(path, 'DESCRIPTION'), dest)
+  # loadNamespace() refuses to load a package with libs/ unless its
+  # Meta/features.rds has the internals ID of the running R; the ID is only
+  # available via .Internal(), so reuse the file of a package that ships with R
+  file.copy(
+    system.file('Meta', 'features.rds', package = 'stats'),
+    file.path(dest, 'Meta')
+  )
+
+  ns = file.path(path, 'NAMESPACE')
+  writeLines(
+    c(
+      if (file.exists(ns)) readLines(ns),
+      if (export_all) "exportPattern('^([^.]|[.]($|[^_]|_($|[^_])))')"
+    ),
+    file.path(dest, 'NAMESPACE')
+  )
+  rdir = file.path(path, 'R')
+  files = if (is.na(desc['Collate'])) {
+    sort(list.files(rdir, '[.][Rr]$'), method = 'radix')
+  } else scan(text = desc[['Collate']], what = '', quiet = TRUE)
+  sysdata = file.path(rdir, 'sysdata.rda')
+  writeLines(c(
+    sprintf(
+      'for (f in %s) sys.source(f, environment(), keep.source = TRUE)',
+      paste(deparse(file.path(rdir, files)), collapse = ' ')
+    ),
+    if (file.exists(sysdata))
+      sprintf('load(%s, environment())', deparse(sysdata))
+  ), file.path(dest, 'R', pkg))
+
+  deps = function(x) {
+    x = setdiff(pkgs(x), 'R')
+    setNames(lapply(x, function(p) list(name = p)), x)
+  }
+  saveRDS(list(
+    DESCRIPTION = desc,
+    Built = list(
+      R = getRversion(), Date = format(Sys.time()), OStype = .Platform$OS.type,
+      Platform = if (length(dll)) R.version$platform else ''
+    ),
+    Rdepends = list(), Rdepends2 = list(), Suggests = list(),
+    Depends = deps('Depends'), Imports = deps('Imports'),
+    LinkingTo = deps('LinkingTo')
+  ), file.path(dest, 'Meta', 'package.rds'))
+
+  if (attach) library(pkg, lib.loc = lib, character.only = TRUE) else
+    loadNamespace(pkg, lib.loc = lib)
+  invisible(asNamespace(pkg))
+}
+
+# unload a package and loaded/attached packages that depend on it
+unload_deps = function(pkg) {
+  if (!isNamespaceLoaded(pkg)) return()
+  deps = getNamespaceUsers(pkg)
+  for (a in sub('^package:', '', grep('^package:', search(), value = TRUE))) {
+    d = suppressWarnings(packageDescription(a, fields = 'Depends'))
+    d = as.character(d)
+    if (pkg %in% sub('\\s*\\(.*', '', trimws(strsplit(d, ',')[[1]])))
+      deps = c(deps, a)
+  }
+  for (d in unique(deps)) unload_deps(d)
+  unloadNamespace(pkg)
+}
+
 pkg_require = function(pkgs, which = length(sys.calls()) - 1) {
   f = func_name(which)
   for (p in pkgs) if (!loadable(p)) stop2(

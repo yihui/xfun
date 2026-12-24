@@ -1,5 +1,6 @@
 # CHANGES IN xfun VERSION 0.65
 
+- Added `pkg_source()` to load a package from its source directory (including compiled code) into the current R session by simulating `R CMD INSTALL` in a session-specific directory, so that the package can be reloaded quickly after changes (similar to `devtools::load_all()`, but without extra dependencies).
 
 # CHANGES IN xfun VERSION 0.64
 
