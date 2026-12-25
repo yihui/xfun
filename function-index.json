@@ -165,13 +165,13 @@
     "pkg_attach2": "manual/pkg-attach.html",
     "pkg_load2": "manual/pkg-attach.html",
     "pkg_bib": "manual/pkg-bib.html",
+    "pkg_source": "manual/pkg-source.html",
     "bump_version": "manual/bump-version.html",
     "crandalf_check": "manual/crandalf-check.html",
     "crandalf_results": "manual/crandalf-check.html",
     "post_release": "manual/post-release.html",
     "rev_check": "manual/rev-check.html",
     "compare_Rcheck": "manual/rev-check.html",
-    "submit_cran": "manual/submit-cran.html",
-    "pkg_source": "manual/pkg-source.html"
+    "submit_cran": "manual/submit-cran.html"
   }
 }
