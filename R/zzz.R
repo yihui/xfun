@@ -27,6 +27,11 @@ if (!has_fun('packageDate', asNamespace('utils'))) packageDate = function(...) {
 if (!'timeout' %in% names(formals(system2)))
   system2 = function(..., timeout = 0) base::system2(...)
 
+if (is.factor(data.frame(x = '')$x)) data.frame = function(...) {
+  op = options(stringsAsFactors = FALSE); on.exit(options(op))
+  base::data.frame(...)
+}
+
 .onLoad = function(libname, pkgname) {
   # Register a finalizer so the background proxy is killed if the parent R
   # session exits without calling stop_app() (e.g., on crash or q()).
