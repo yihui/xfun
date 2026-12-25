@@ -287,9 +287,10 @@ pkg_source = function(path = '.', export_all = TRUE, attach = TRUE) {
 # install a stub 'devtools' package that only provides load_all(), which calls
 # pkg_source(), so that RStudio's "Load All" (Ctrl + Shift + L), which runs
 # devtools::load_all(), works without installing devtools and its dependencies
-install_devtools_stub = function(lib = .libPaths()[1]) {
-  if (nzchar(system.file(package = 'devtools', lib.loc = lib)))
-    stop("The 'devtools' package is already installed in ", lib)
+# devtools is not overwritten unless force = TRUE
+install_devtools_stub = function(force = FALSE) {
+  if (!force && nzchar(system.file(package = 'devtools')))
+    stop("The 'devtools' package is already installed")
   d = file.path(tempfile(), 'devtools')
   dir_create(file.path(d, 'R'))
   on.exit(unlink(dirname(d), recursive = TRUE), add = TRUE)
@@ -304,12 +305,9 @@ install_devtools_stub = function(lib = .libPaths()[1]) {
     file.path(d, 'R', 'load_all.R')
   )
   write_utf8('YEAR: 2026', file.path(d, 'LICENSE'))
-  res = Rcmd(
-    c('INSTALL', paste0('--library=', shQuote(lib)), shQuote(d)),
-    stdout = TRUE, stderr = TRUE
-  )
+  res = Rcmd(c('INSTALL', shQuote(d)), stdout = TRUE, stderr = TRUE)
   if (!is.null(attr(res, 'status'))) stop(paste(res, collapse = '\n'))
-  invisible(file.path(lib, 'devtools'))
+  invisible()
 }
 
 # package names in a dependency field (without version requirements)
