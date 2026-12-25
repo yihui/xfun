@@ -295,7 +295,7 @@ install_devtools_stub = function(force = FALSE) {
   dir_create(file.path(d, 'R'))
   on.exit(unlink(dirname(d), recursive = TRUE), add = TRUE)
   write_utf8(c(
-    'Package: devtools', 'Version: 99.0.0', 'Title: Stub of devtools',
+    'Package: devtools', 'Version: 99999.0.0', 'Title: Stub of devtools',
     'Description: Only provides load_all() via xfun::pkg_source().',
     'License: MIT + file LICENSE', 'Imports: xfun'
   ), file.path(d, 'DESCRIPTION'))
@@ -305,9 +305,7 @@ install_devtools_stub = function(force = FALSE) {
     file.path(d, 'R', 'load_all.R')
   )
   write_utf8('YEAR: 2026', file.path(d, 'LICENSE'))
-  res = Rcmd(c('INSTALL', shQuote(d)), stdout = TRUE, stderr = TRUE)
-  if (!is.null(attr(res, 'status'))) stop(paste(res, collapse = '\n'))
-  invisible()
+  Rcmd(c('INSTALL', shQuote(d)))
 }
 
 # package names in a dependency field (without version requirements)
