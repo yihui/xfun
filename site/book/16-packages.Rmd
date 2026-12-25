@@ -126,6 +126,20 @@ processing. `system.file()` points to a temporary directory that links to
 Packages that depend on the reloaded package are unloaded and loaded again, and
 the attached ones are attached at the same positions on the search path.
 
+If `devtools::load_all()` is the only thing you use from **devtools**, you do
+not need to install **devtools** and its many dependencies. RStudio's "Load All"
+command (`Ctrl + Shift + L`) calls `devtools::load_all()` and requires devtools
+to be installed, so you can install a tiny stub `devtools` package that only
+provides `load_all()`, which calls `pkg_source()`. This internal helper does it
+(once):
+
+```r
+xfun:::install_devtools_stub()
+```
+
+It refuses to overwrite an existing **devtools** unless you use `force = TRUE`.
+Remove the stub with `remove.packages("devtools")` if you want the real one.
+
 ## Build and install {#sec:grp-pkg-install}
 
 Install from source, and repair installations after an R upgrade.
