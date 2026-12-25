@@ -171,6 +171,7 @@
     "post_release": "manual/post-release.html",
     "rev_check": "manual/rev-check.html",
     "compare_Rcheck": "manual/rev-check.html",
-    "submit_cran": "manual/submit-cran.html"
+    "submit_cran": "manual/submit-cran.html",
+    "pkg_source": "manual/pkg-source.html"
   }
 }

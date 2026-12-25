@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.1.1">
+<title>Load a package from its source directory</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/prism-xcode.min.css">
+<meta name="function-index" content="../function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="../index.html" class="brand">xfun</a> <small class="version">v0.64.2</small>
+<a href="../manual.html">Manual</a>
+<a href="../news.html">News</a>
+<a href="../book/">Book</a>
+<a href="../playground/">Playground</a>
+<span class="site-tools">
+<a href="https://github.com/yihui/xfun/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.4-.3-2 .1-3 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-1 1.8-.7 1.8-.7.4 1.2.2 2.6.1 3 .4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Load a package from its source directory</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul>
+<li><a href="#sec:description">Description</a></li>
+<li><a href="#sec:usage">Usage</a></li>
+<li><a href="#sec:arguments">Arguments</a></li>
+<li><a href="#sec:details">Details</a></li>
+<li><a href="#sec:value">Value</a></li>
+<li><a href="#sec:see-also">See Also</a></li>
+</ul>
+</nav>
+<h2 id="sec:description" class="unnumbered">Description</h2>
+<p>Simulate <code>R CMD INSTALL</code> into a fixed directory of the current R session
+(without calling it), and load or attach the result, so a package can be
+reloaded quickly after its source files are modified. Native code in <code>src/</code>
+is compiled with <code>R CMD SHLIB</code> in a fixed build directory, so unchanged
+source files are not recompiled. If the package is already loaded, it is
+unloaded first, together with all loaded packages that depend on it; these
+packages are reloaded afterwards, and the packages that were attached are
+attached again at their original positions on the search path.
+</p>
+<h2 id="sec:usage" class="unnumbered">Usage</h2>
+<pre><code class="language-r">pkg_source(path = ".", export_all = TRUE, attach = TRUE)</code></pre>
+<h2 id="sec:arguments" class="unnumbered">Arguments</h2>
+<table class="desc-table" role = "presentation">
+<tr><td><code>path</code></td>
+<td>
+<p>The package source directory.</p>
+</td></tr>
+<tr><td><code>export_all</code></td>
+<td>
+<p>Whether to export all objects (including those starting
+with a dot, except for internal ones such as <code>.__NAMESPACE__.</code>), in
+addition to the exports declared in <code>NAMESPACE</code>.</p>
+</td></tr>
+<tr><td><code>attach</code></td>
+<td>
+<p>Whether to attach the package to the search path (a package
+that is already attached always stays attached).</p>
+</td></tr>
+</table>
+<h2 id="sec:details" class="unnumbered">Details</h2>
+<p>The package is loaded by <code><a href="https://rdrr.io/r/base/ns-load.html">loadNamespace()</a></code> from a minimal installed
+layout: <code>DESCRIPTION</code>, <code>NAMESPACE</code>, the contents of <code>inst/</code> and <code>data/</code>, the
+shared library, and <code>R/</code> code (sourced from the original files, so that
+source references and <code>R/sysdata.rda</code> work). Not supported: <code>configure</code>
+scripts, lazy data (<code>LazyData</code>), roxygen comments, and other files that
+<code>R CMD INSTALL</code> would process (such as <code>man/</code> and vignettes).
+</p>
+<h2 id="sec:value" class="unnumbered">Value</h2>
+<p>The package namespace, invisibly.
+</p>
+<h2 id="sec:see-also" class="unnumbered">See Also</h2>
+<p><code>pkgload::load_all()</code> (also <code>devtools::load_all()</code>) has a similar
+purpose but works differently. It constructs the namespace environment by
+itself, sources the code into it, and patches base R functions (e.g.,
+<code>library.dynam()</code> and <code>system.file()</code>) for the loaded package. This
+function does not construct namespaces; it only prepares a minimal
+installed package directory and lets base R's own <code><a href="https://rdrr.io/r/base/ns-load.html">loadNamespace()</a></code> and
+<code><a href="https://rdrr.io/r/base/library.html">library()</a></code> load it, so imports, S3 methods, hooks, and DLLs are handled
+by R itself, as if the package had been installed. It also has no
+dependencies. The price is that it supports less than <code>pkgload</code> does
+(e.g., no <code>LazyData</code>, and <code>system.file()</code> points to symbolic links to
+<code>inst/</code> in a temporary directory (copies on Windows, so changes in
+<code>inst/</code> require reloading there) rather than to the source tree itself).
+</p>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/manual.min.css">
+
+</article>
+</main>
+<section class="comments">
+<script src="https://giscus.app/client.js" data-strict="1" data-theme="preferred_color_scheme" data-loading="lazy" data-repo="yihui/yihui.org" data-repo-id="MDEwOlJlcG9zaXRvcnk4MDc3NDg0NA==" data-category="Comments" data-category-id="DIC_kwDOBNCGvM4COkjD" crossorigin="anonymous" async></script>
+</section>
+<footer><div class="flex-col">
+<p>Developed by <a href="https://yihui.org">Yihui Xie</a></p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.1</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/link-functions.min.js" defer></script>
+</body>
+</html>
