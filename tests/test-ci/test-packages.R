@@ -123,3 +123,26 @@ assert('pkg_source() reloads packages that depend on the target', {
   pkg_source(dirs[1], attach = FALSE)
   (search() %==% s3)
 })
+
+assert('install_devtools_stub() installs a devtools that calls pkg_source()', {
+  lib = tempfile(); dir.create(lib)
+  pkg = paste0('xfunstub', Sys.getpid()); dir = tempfile()
+  on.exit({
+    if (isNamespaceLoaded(pkg)) unloadNamespace(pkg)
+    unlink(c(lib, dir), recursive = TRUE)
+  }, add = TRUE)
+  new_pkg(pkg, dir)
+  writeLines('foo = function() 7', file.path(dir, 'R', 'a.R'))
+  install_devtools_stub(lib)
+  (nzchar(system.file(package = 'devtools', lib.loc = lib)))
+  (has_error(install_devtools_stub(lib)))
+  # load_all() in a new R session loads the package via xfun::pkg_source()
+  v = set_envvar(c(R_LIBS = paste(
+    c(lib, .libPaths()), collapse = .Platform$path.sep
+  )))
+  on.exit(set_envvar(v), add = TRUE)
+  out = Rscript(c('-e', shQuote(sprintf(
+    'devtools::load_all("%s"); cat(%s::foo())', dir, pkg
+  ))), stdout = TRUE, stderr = TRUE)
+  (out[length(out)] %==% '7')
+})
