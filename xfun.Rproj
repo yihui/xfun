@@ -17,5 +17,6 @@ AutoAppendNewline: Yes
 StripTrailingWhitespace: Yes
 
 BuildType: Package
+PackageUseDevtools: Yes
 PackageCheckArgs: --as-cran
 PackageRoxygenize: rd,collate,namespace
