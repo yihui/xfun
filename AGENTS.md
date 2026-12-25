@@ -51,3 +51,5 @@ assert('message', {
    fixes last), not chronologically: don't just prepend a new entry.
 5. Clean up before committing: `rm -rf *.tar.gz *.Rcheck/ tests/R-lib-*`
 6. Never create a branch/PR without confirming first
+7. New functions should be added to one of `site/_litedown.yml`'s `manual`
+   groups, and documented in an appropriate chapter in `site/book/`.

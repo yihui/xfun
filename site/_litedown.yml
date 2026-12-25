@@ -43,7 +43,7 @@ site:
       contents: [shrink_images, optipng, tinify]
     Packages:
       desc: Attach, install, and inspect R packages.
-      contents: [pkg_attach, pkg_bib, base_pkgs, broken_packages, install_dir, install_github, is_R_CMD_check]
+      contents: [pkg_attach, pkg_source, pkg_bib, base_pkgs, broken_packages, install_dir, install_github, is_R_CMD_check]
     Package release:
       desc: Bump versions, check reverse dependencies, and submit to CRAN.
       contents: [bump_version, post_release, submit_cran, rev_check, crandalf_check]

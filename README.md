@@ -5,7 +5,7 @@
 [![Codecov test coverage](https://codecov.io/gh/yihui/xfun/branch/main/graph/badge.svg)](https://app.codecov.io/gh/yihui/xfun?branch=main)
 [![CRAN release](https://www.r-pkg.org/badges/version/xfun)](https://cran.r-project.org/package=xfun)
 [![xfun status badge](https://yihui.r-universe.dev/xfun/badges/version)](https://yihui.r-universe.dev/xfun)
-[![Build site](https://github.com/yihui/xfun/actions/workflows/litedown-site.yml/badge.svg)](https://github.com/yihui/xfun/actions/workflows/litedown-site.yml)
+[![Build site](https://github.com/yihui/xfun/actions/workflows/litedown-site.yml/badge.svg)](https://pkg.yihui.org/xfun/)
 <!-- badges: end -->
 
 **xfun** is a collection of small utility functions that I use across my own packages (**knitr**, **litedown**, **tinytex**, and others), plus miscellaneous helpers that I reach for in everyday scripting. It only imports base R packages (**grDevices**, **stats**, **tools**), and a few features use optional packages such as **knitr**, **jsonlite**, or **yaml**, so you can use it without bloating your own package's dependencies.
