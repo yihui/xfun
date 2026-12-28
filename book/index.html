@@ -21,7 +21,7 @@
 <header class="frontmatter">
 <div class="title"><h1>xfun: All My Base Are Belong to You</h1></div>
 <div class="author"><h2>Yihui Xie</h2></div>
-<div class="date"><h3>2026-12-25</h3></div>
+<div class="date"><h3>2026-12-28</h3></div>
 </header>
 <main>
 <div class="">
@@ -2508,7 +2508,7 @@ tries <code>port</code> (default 4321) first, then random ports between 3000 and
 </code></pre>
 <pre><code class="language-r">random_port(8000, exclude = 8000)  # skip a port you know is taken
 </code></pre>
-<pre><code>#&gt; [1] 3911
+<pre><code>#&gt; [1] 3349
 </code></pre>
 <p>With <code>error = FALSE</code>, it returns <code>NULL</code> rather than an error when nothing is
 free.</p>
@@ -2519,7 +2519,7 @@ Both work on Windows and Unix:</p>
 <pre><code class="language-r">pid = bg_process(&quot;sleep&quot;, &quot;60&quot;)
 pid
 </code></pre>
-<pre><code>#&gt; [1] &quot;5946&quot;
+<pre><code>#&gt; [1] &quot;6276&quot;
 </code></pre>
 <pre><code class="language-r">proc_kill(pid)  # 0 means the kill succeeded
 </code></pre>
@@ -2689,10 +2689,9 @@ rate limits, so register your own.</p>
 <p><a href="https://github.com/yihui/xfun/edit/main/site/book/14-apps.Rmd">Edit this chapter</a> on GitHub</p>
 </div>
 <h1 id="chp:apps"><span class="section-number main-number">14</span> Local Apps and Browsers</h1>
-<p>R can serve web pages to itself and drive a headless browser to render them.
-Together these give you a tiny local web app, plus PDFs, screenshots and
-JavaScript-rendered HTML. None of the examples run here, since they start
-servers or need Chrome/Chromium.</p>
+<p>R can serve web pages to itself and also drive a headless browser. Together
+these give you a tiny local web app, plus PDFs, screenshots and
+JavaScript-rendered HTML.</p>
 <h2 id="sec:grp-app-local"><span class="section-number">14.1</span> Local web apps</h2>
 <p>Serve files and write apps that run inside R.</p>
 <h3 id="sec:serve-dir"><span class="section-number">14.1.1</span> Serve a folder in your browser</h3>
