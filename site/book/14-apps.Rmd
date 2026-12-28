@@ -1,9 +1,8 @@
 # Local Apps and Browsers {#chp:apps}
 
-R can serve web pages to itself and drive a headless browser to render them.
-Together these give you a tiny local web app, plus PDFs, screenshots and
-JavaScript-rendered HTML. None of the examples run here, since they start
-servers or need Chrome/Chromium.
+R can serve web pages to itself and also drive a headless browser. Together
+these give you a tiny local web app, plus PDFs, screenshots and
+JavaScript-rendered HTML.
 
 ## Local web apps {#sec:grp-app-local}
 
